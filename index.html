@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cf3f6a">
+<meta name="description" content="متتبّع الدورة الشهرية — حساب موعد الدورة وأيام التبويض والخصوبة">
+<title>رفيقة — متتبّع الدورة الشهرية</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+</head>
+<body>
+
+<!-- ══════════════ صفحة الزوجة (الواجهة الظاهرة) ══════════════ -->
+<header class="app-header">
+  <!-- شعار التطبيق: هو أيضاً مفتاح الدخول السرّي (٥ نقرات) -->
+  <div class="brand" id="brand" role="button" tabindex="0" aria-label="رفيقة">
+    <span class="logo">🌸</span>
+    <div>
+      <h1>رفيقة</h1>
+      <p class="tagline">متتبّعة الدورة الشهرية</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- بطاقة الحالة -->
+  <section class="card status-card" id="statusCard">
+    <div class="ring" id="ring" style="--pct:0">
+      <div class="ring-inner">
+        <div class="ring-day" id="ringDay">—</div>
+        <div class="ring-label">اليوم من الدورة</div>
+        <div class="ring-phase" id="ringPhase"></div>
+      </div>
+    </div>
+    <p class="status-headline" id="statusHeadline">أهلاً بك 🌸</p>
+    <p class="status-sub" id="statusSub">سجّلي أول يوم من آخر دورة لنبدأ.</p>
+  </section>
+
+  <!-- تسجيل الدورة -->
+  <section class="card">
+    <h2 class="card-title"><span class="ico">🩸</span> تسجيل الدورة</h2>
+
+    <button class="btn btn-primary btn-block" id="btnToday">
+      <span>بدأت الدورة اليوم</span>
+    </button>
+
+    <details class="adv" id="manualBox">
+      <summary>تسجيل تاريخ آخر (أو تعديل)</summary>
+      <div class="field-row" style="margin-top:10px">
+        <div class="field">
+          <label for="inStart">أول يوم للدورة</label>
+          <input type="date" id="inStart">
+        </div>
+        <div class="field">
+          <label for="inEnd">آخر يوم <span class="hint">(اختياري)</span></label>
+          <input type="date" id="inEnd">
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block btn-sm" id="btnAdd">حفظ التاريخ</button>
+    </details>
+  </section>
+
+  <!-- التقويم -->
+  <section class="card">
+    <div class="cal-head">
+      <button class="cal-nav" id="calPrev" aria-label="الشهر السابق">›</button>
+      <span class="cal-month" id="calMonth">—</span>
+      <button class="cal-nav" id="calNext" aria-label="الشهر التالي">‹</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="legend">
+      <span><i style="background:var(--c-period-bg);border:1px solid var(--c-period)"></i> أيام الدورة</span>
+      <span><i style="background:#fff;border:1.5px dashed rgba(0,0,0,.3)"></i> متوقّعة</span>
+      <span><i style="background:#fff;outline:2px solid var(--ink);outline-offset:-2px"></i> اليوم</span>
+    </div>
+  </section>
+
+  <!-- السجلّ -->
+  <section class="card">
+    <h2 class="card-title">
+      <span class="ico">📋</span> سجلّ الدورات
+      <small id="periodCount"></small>
+    </h2>
+    <ul class="period-list" id="periodList"></ul>
+  </section>
+
+  <!-- الإعدادات -->
+  <section class="card">
+    <h2 class="card-title"><span class="ico">⚙️</span> الإعدادات</h2>
+    <div class="field">
+      <label for="inName">الاسم <span class="hint">(اختياري)</span></label>
+      <input type="text" id="inName" placeholder="اسمك" autocomplete="off">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="inCycle">طول الدورة <span class="hint">(يوم)</span></label>
+        <input type="number" id="inCycle" min="15" max="60" step="1">
+      </div>
+      <div class="field">
+        <label for="inPeriod">أيام النزول</label>
+        <input type="number" id="inPeriod" min="1" max="15" step="1">
+      </div>
+    </div>
+    <p class="hint" style="margin:0 0 12px;color:var(--ink-mute);font-size:.79rem">
+      هذه القيم تُستخدم فقط في البداية؛ بعد تسجيل دورتين يعتمد الحساب على بياناتك الحقيقية.
+    </p>
+    <button class="btn btn-ghost btn-block btn-sm" id="btnSaveSettings">حفظ الإعدادات</button>
+  </section>
+
+  <p class="foot">
+    كل بياناتك محفوظة على هذا الجهاز فقط 🔒<br>
+    لا حساب ولا تسجيل دخول ولا إرسال لأي خادم.
+  </p>
+</main>
+
+<!-- ══════════════ اللوحة المتقدّمة (مخفية تماماً) ══════════════ -->
+<div class="panel" id="advPanel" aria-hidden="true">
+  <div class="panel-header">
+    <div class="wrap" style="padding-bottom:0">
+      <div class="row">
+        <div>
+          <h2>لوحة التخطيط للحمل</h2>
+          <div class="sub" id="panelSub">—</div>
+        </div>
+        <button class="close-x" id="panelClose" aria-label="إغلاق">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- الخلاصة -->
+    <section class="verdict low" id="verdict">
+      <span class="chip" id="verdictChip">—</span>
+      <p class="big" id="verdictBig">—</p>
+      <p class="txt" id="verdictTxt">—</p>
+    </section>
+
+    <!-- العدّادات -->
+    <section class="card">
+      <div class="stats" id="panelStats"></div>
+    </section>
+
+    <!-- أفضل أيام الجماع -->
+    <section class="card">
+      <h2 class="card-title">
+        <span class="ico">🎯</span> أفضل أيام الجماع للحمل
+        <small id="bestCycleLabel"></small>
+      </h2>
+      <div class="days" id="bestDays"></div>
+      <div class="insight good" id="planBox" style="margin-top:12px"></div>
+    </section>
+
+    <!-- تقويم الخصوبة -->
+    <section class="card">
+      <div class="cal-head">
+        <button class="cal-nav" id="pCalPrev" aria-label="الشهر السابق">›</button>
+        <span class="cal-month" id="pCalMonth">—</span>
+        <button class="cal-nav" id="pCalNext" aria-label="الشهر التالي">‹</button>
+      </div>
+      <div class="cal-grid" id="pCalGrid"></div>
+      <div class="legend">
+        <span><i style="background:var(--c-period-bg)"></i> الدورة</span>
+        <span><i style="background:var(--c-fertile-bg)"></i> خصوبة</span>
+        <span><i style="background:var(--c-peak-bg)"></i> ذروة الخصوبة</span>
+        <span><i style="background:var(--c-ovul-bg)"></i> التبويض</span>
+        <span><i style="background:var(--c-wide-bg)"></i> احتمال خصوبة</span>
+      </div>
+    </section>
+
+    <!-- الدورات القادمة -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">📅</span> الأشهر القادمة</h2>
+      <div class="table-scroll">
+        <table class="fc-table" id="fcTable"></table>
+      </div>
+    </section>
+
+    <!-- تحليل الدورة -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">📊</span> تحليل الدورة</h2>
+      <div class="stats" id="analysisStats"></div>
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;font-size:.83rem;color:var(--ink-soft)">
+          <span>دقة التوقّع</span><strong id="confVal">—</strong>
+        </div>
+        <div class="meter"><i id="confBar" style="width:0"></i></div>
+      </div>
+    </section>
+
+    <!-- رؤى المساعد -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">🤖</span> قراءة المساعد الذكي</h2>
+      <div class="insights" id="panelInsights"></div>
+    </section>
+
+    <!-- أدوات -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">🔧</span> أدوات</h2>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm" id="btnSync">رابط المزامنة</button>
+        <button class="btn btn-ghost btn-sm" id="btnChangePin">تغيير الرمز</button>
+      </div>
+      <div id="syncArea" hidden style="margin-top:12px">
+        <p class="hint" style="font-size:.8rem;color:var(--ink-soft);margin:0 0 8px">
+          افتح هذا الرابط على جهازك لنقل البيانات إليه. أعِد توليده كلما أضافت زوجتك دورة جديدة.
+        </p>
+        <textarea class="sync-box" id="syncText" readonly></textarea>
+        <button class="btn btn-ghost btn-block btn-sm" id="btnCopySync" style="margin-top:8px">نسخ الرابط</button>
+      </div>
+      <p class="disclaimer" style="margin-top:14px">
+        <strong>تنبيه:</strong> هذه الحسابات تقديرية مبنية على تواريخ الدورة فقط، وليست بديلاً عن
+        الفحص الطبي أو تحاليل التبويض. أيام الخصوبة قد تختلف من شهر لآخر، ولا تصلح هذه الطريقة
+        كوسيلة لمنع الحمل.
+      </p>
+    </section>
+
+    <div style="height:8px"></div>
+  </div>
+</div>
+
+<!-- نافذة رمز الدخول -->
+<div class="modal" id="pinModal" aria-hidden="true">
+  <div class="modal-box" id="pinBox">
+    <h3 id="pinTitle">أدخل الرمز</h3>
+    <p id="pinHint">٤ أرقام</p>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">١</button><button data-k="2">٢</button><button data-k="3">٣</button>
+      <button data-k="4">٤</button><button data-k="5">٥</button><button data-k="6">٦</button>
+      <button data-k="7">٧</button><button data-k="8">٨</button><button data-k="9">٩</button>
+      <button class="alt" data-k="cancel">إلغاء</button>
+      <button data-k="0">٠</button>
+      <button class="alt" data-k="del">حذف</button>
+    </div>
+    <p class="pin-error" id="pinError"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/panel.js"></script>
+<script src="assets/js/secret.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
