@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-02T11:27:00+03:00"
+  "syncedAt": "2026-12-02T12:23:00+03:00"
  },
  "projects": [
   {
@@ -8,7 +8,7 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 68,
-   "closed": 62,
+   "closed": 63,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
@@ -133,25 +133,6 @@
    "moreAssignees": true
   },
   {
-   "uid": "WH-9x57",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000062",
-   "code": "QUA-048",
-   "cat": "QU",
-   "text": "الحفر دون قص الأسفلت بالمنشار، أو قص غير مستقيم، أو وجود تكسير وتشققات في الأسفلت خارج خط القص",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-11-16T16:08:00+03:00",
-   "creator": "Hassan O. Makki",
-   "assignees": [
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Ahmed B. Amin"
-   ],
-   "moreAssignees": false
-  },
-  {
    "uid": "WH-H6qI",
    "kind": "hq",
    "project": "P1652",
@@ -171,7 +152,7 @@
    "moreAssignees": true
   },
   {
-   "uid": "NCR-00024-P1747",
+   "uid": "WH-NEI2SZJF",
    "kind": "unifier",
    "project": "P1747",
    "rec": "NCR-00024",
