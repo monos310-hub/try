@@ -1,0 +1,192 @@
+{
+ "meta": {
+  "syncedAt": "2026-12-02T11:27:00+03:00"
+ },
+ "projects": [
+  {
+   "code": "P1747",
+   "order": 1,
+   "short": "صرف صحي حوطة بني تميم، المرحلة 3",
+   "total": 68,
+   "closed": 62,
+   "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
+  },
+  {
+   "code": "P1652",
+   "order": 2,
+   "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
+   "total": 125,
+   "closed": 124,
+   "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
+  },
+  {
+   "code": "P1791",
+   "order": 3,
+   "short": "استكمال مشاريع المياه بالحريق",
+   "total": 22,
+   "closed": 22,
+   "url": "https://home.whitehelmet.sa/project-d/5251fff5-19cb-4d11-bb57-ae4244c55724/observations?project_id=5251fff5-19cb-4d11-bb57-ae4244c55724&type%5B0%5D=issue"
+  },
+  {
+   "code": "P1616",
+   "order": 4,
+   "short": "شبكات المياه حوطة بني تميم، المرحلة 1",
+   "total": 1,
+   "closed": 1,
+   "url": "https://home.whitehelmet.sa/project-d/912822af-549e-40ca-ba7b-6f4361aa8836/observations?project_id=912822af-549e-40ca-ba7b-6f4361aa8836&type%5B0%5D=issue"
+  }
+ ],
+ "notes": [
+  {
+   "uid": "WH-yfmx",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000083",
+   "code": "HSE-034",
+   "cat": "HE",
+   "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
+   "status": "pending",
+   "sig": "N/A",
+   "created": "2026-12-02T08:38:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Kareem mohamed elsayed",
+    "Mohammed A. Aljohani",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": true
+  },
+  {
+   "uid": "WH-7B5z",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000082",
+   "code": "HSE-042",
+   "cat": "HE",
+   "text": "عدم توفير معابر مشاة على امتداد الموقع (كل 100 م أو أقل)، أو حجب ممرات المشاة دون ممر بديل آمن",
+   "status": "completed",
+   "sig": "High",
+   "created": "2026-12-01T10:59:00+03:00",
+   "creator": "Muath Alshehri",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Mohammed A. Aljohani",
+    "Farrag M. Kamel"
+   ],
+   "moreAssignees": true
+  },
+  {
+   "uid": "WH-uUyQ",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000078",
+   "code": "QUA-049",
+   "cat": "QU",
+   "text": "تحريك المعدات ذات الجنازير على الأسفلت دون إطارات أو ألواح مطاطية، أو تثبيت أرجل المعدات على الأسفلت دون كتل خشبية",
+   "status": "completed",
+   "sig": "High",
+   "created": "2026-11-30T16:20:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Ahmed Mohamed Amin",
+    "Alaaelden Mohamed Shehata"
+   ],
+   "moreAssignees": true
+  },
+  {
+   "uid": "WH-9wBW",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000075",
+   "code": "QUA-042",
+   "cat": "QU",
+   "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-11-30T10:11:00+03:00",
+   "creator": "Fahad M. Alkahatani",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Ahmed B. Amin",
+    "Kareem mohamed elsayed"
+   ],
+   "moreAssignees": true
+  },
+  {
+   "uid": "WH-RC8J",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000073",
+   "code": "QUA-042",
+   "cat": "QU",
+   "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-11-30T10:02:00+03:00",
+   "creator": "Fahad M. Alkahatani",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Ahmed B. Amin",
+    "Mohamed A. Haroun"
+   ],
+   "moreAssignees": true
+  },
+  {
+   "uid": "WH-9x57",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000062",
+   "code": "QUA-048",
+   "cat": "QU",
+   "text": "الحفر دون قص الأسفلت بالمنشار، أو قص غير مستقيم، أو وجود تكسير وتشققات في الأسفلت خارج خط القص",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-11-16T16:08:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed",
+    "Ahmed B. Amin"
+   ],
+   "moreAssignees": false
+  },
+  {
+   "uid": "WH-H6qI",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000136",
+   "code": "QUA-006",
+   "cat": "QU",
+   "text": "فرد الخلطة الإسفلتية دون قياس موثق لدرجة حرارتها عند الاستلام والفرد، أو دون خلطة تصميمية معتمدة",
+   "status": "in_progress",
+   "sig": "High",
+   "created": "2026-11-30T11:30:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Ahmed Mohamed Amin",
+    "Mohammed A. Aljohani",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": true
+  },
+  {
+   "uid": "NCR-00024-P1747",
+   "kind": "unifier",
+   "project": "P1747",
+   "rec": "NCR-00024",
+   "type": "NCR",
+   "status": "open",
+   "created": "2026-03-05T09:49:00+03:00"
+  },
+  {
+   "uid": "WH-WHZ7PKI4",
+   "kind": "unifier",
+   "project": "P1616",
+   "rec": "PROJWITHDLETT-000001",
+   "type": "URGE",
+   "status": "pending",
+   "created": "2026-09-01T09:20:00+03:00"
+  }
+ ]
+}

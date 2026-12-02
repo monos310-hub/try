@@ -2,249 +2,214 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#cf3f6a">
-<meta name="description" content="متتبّع الدورة الشهرية — حساب موعد الدورة وأيام التبويض والخصوبة">
-<title>رفيقة — متتبّع الدورة الشهرية</title>
-<link rel="stylesheet" href="assets/css/styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة مدير المشروع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a project manager's daily check of HQ site notes, calm and exact
+   IDEA the site inspector's punch list: each open note one line, its age hung large in the margin
+   PICTURE the open-notes list itself with large hanging ages; beside it the four projects as bars on one shared scale
+   COLOUR oxford blue band, white panels, magenta for what is still open; night #070f26
+   TYPE Readex Pro 700 for titles and figures + IBM Plex Sans Arabic for text
+   LAYOUT laptop: band with headline and four figures, then list (2/3) beside projects (1/3); phone: band, list, projects */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1630,#e9edf7);--mut:light-dark(#525c74,#9ea9c6);--line:light-dark(#e2e6ee,#1c2a52);--panel:light-dark(#f4f6fa,#0c1736);--band:light-dark(#0b1f4b,#0e2257);--acc:light-dark(#d10f58,#ff5c93);--accs:light-dark(#fde8f0,#3a0d24);--blue:light-dark(#2b4c9b,#8aa6ec);--bar:light-dark(#c3cde3,#2c3c6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--band);color:#fff;padding-block:clamp(24px,3.5vw,44px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;font-weight:700}
+.sub{margin:0;color:#c9d3ec;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #34508f}
+.fig{padding:12px 12px 0 0;border-inline-start:1px solid #34508f}
+.fig:first-child{border-inline-start:0;padding-inline-start:0}
+.fig .num{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:700;line-height:1.1}
+.fig .num.hot{color:#ff6a9c}
+.fig span{font-size:14px;color:#c9d3ec}
+main.wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;padding-block:28px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:600;margin-inline-start:6px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bar .sp{flex:1}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#state{margin:0 0 12px;color:var(--mut)}#state:empty{display:none}
+ol.notes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.note{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.age{text-align:center;padding-top:2px}
+.age .num{display:block;font-size:38px;font-weight:700;line-height:1;color:var(--acc)}
+.note.st-completed .age .num,.note.done .age .num{color:var(--mut)}
+.age span{font-size:13px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.tag{padding:2px 9px;border-radius:5px;background:var(--panel);white-space:nowrap}
+.code{font-weight:600;direction:ltr;unicode-bidi:isolate}
+.pill{padding:2px 9px;border-radius:5px;white-space:nowrap;font-weight:500}
+.p-pending{background:var(--acc);color:#fff}
+.p-in_progress{background:var(--accs);color:var(--acc)}
+.p-completed{border:1px solid var(--bar);color:var(--mut)}
+.p-open{background:var(--acc);color:#fff}
+.ttl{margin:8px 0 6px;font-size:17px;font-weight:500;line-height:1.55}
+.meta{margin:0;font-size:14px;color:var(--mut)}
+.meta bdi{color:var(--ink)}
+.fu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.fu label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
+.fu input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.fu input[type=text]{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.fu a{font-size:14px;white-space:nowrap}
+.note.done .ttl{color:var(--mut)}
+.empty{padding:32px 0;color:var(--mut)}
+aside h2{font-size:20px;margin:0 0 4px}
+aside .hint{margin:0 0 14px;font-size:14px;color:var(--mut)}
+.prj{padding:12px 0;border-top:1px solid var(--line)}
+.ph{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.ph b{font-family:"Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
+.ph em{font-style:normal;font-size:14px;white-space:nowrap;color:var(--mut)}
+.ph em.hot{color:var(--acc);font-weight:600}
+.pn{font-size:14px;margin:2px 0 8px}
+.track{display:flex;height:12px;background:var(--panel);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%}
+.track .c{background:var(--bar)}.track .o{background:var(--acc)}
+.pf{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:6px}
+.uni{margin-top:28px}
+.urow{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.urow b{direction:ltr;unicode-bidi:isolate}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{padding-block:18px 28px}
+footer p{margin:0 0 6px;max-width:90ch}
+@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}main.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-inline-start:0;padding-inline-start:0}.note{grid-template-columns:56px minmax(0,1fr);gap:12px}.age .num{font-size:30px}.bar .sp{display:none}}
+</style>
 </head>
 <body>
-
-<!-- ══════════════ صفحة الزوجة (الواجهة الظاهرة) ══════════════ -->
-<header class="app-header">
-  <!-- شعار التطبيق: هو أيضاً مفتاح الدخول السرّي (٥ نقرات) -->
-  <div class="brand" id="brand" role="button" tabindex="0" aria-label="رفيقة">
-    <span class="logo">🌸</span>
+<header class="top">
+  <div class="wrap">
     <div>
-      <h1>رفيقة</h1>
-      <p class="tagline">متتبّعة الدورة الشهرية</p>
+      <h1 id="headline">ملاحظات المركز الرئيسي على مشاريعك</h1>
+      <p class="sub" id="sub">من خانة Transaction Management في WhiteHelmet.</p>
     </div>
+    <div class="figs" id="figs"></div>
   </div>
 </header>
-
 <main class="wrap">
-
-  <!-- بطاقة الحالة -->
-  <section class="card status-card" id="statusCard">
-    <div class="ring" id="ring" style="--pct:0">
-      <div class="ring-inner">
-        <div class="ring-day" id="ringDay">—</div>
-        <div class="ring-label">اليوم من الدورة</div>
-        <div class="ring-phase" id="ringPhase"></div>
-      </div>
+  <section aria-label="الملاحظات المفتوحة">
+    <div class="bar" id="chips"></div>
+    <div class="bar">
+      <select id="fp" aria-label="المشروع"><option value="all">كل المشاريع</option></select>
+      <select id="fs" aria-label="الترتيب"><option value="old">الأقدم أولًا</option><option value="new">الأحدث أولًا</option></select>
+      <span class="sp"></span>
     </div>
-    <p class="status-headline" id="statusHeadline">أهلاً بك 🌸</p>
-    <p class="status-sub" id="statusSub">سجّلي أول يوم من آخر دورة لنبدأ.</p>
+    <p id="state">جارٍ تحميل الملاحظات…</p>
+    <ol class="notes" id="notes"></ol>
   </section>
-
-  <!-- تسجيل الدورة -->
-  <section class="card">
-    <h2 class="card-title"><span class="ico">🩸</span> تسجيل الدورة</h2>
-
-    <button class="btn btn-primary btn-block" id="btnToday">
-      <span>بدأت الدورة اليوم</span>
-    </button>
-
-    <details class="adv" id="manualBox">
-      <summary>تسجيل تاريخ آخر (أو تعديل)</summary>
-      <div class="field-row" style="margin-top:10px">
-        <div class="field">
-          <label for="inStart">أول يوم للدورة</label>
-          <input type="date" id="inStart">
-        </div>
-        <div class="field">
-          <label for="inEnd">آخر يوم <span class="hint">(اختياري)</span></label>
-          <input type="date" id="inEnd">
-        </div>
-      </div>
-      <button class="btn btn-ghost btn-block btn-sm" id="btnAdd">حفظ التاريخ</button>
-    </details>
-  </section>
-
-  <!-- التقويم -->
-  <section class="card">
-    <div class="cal-head">
-      <button class="cal-nav" id="calPrev" aria-label="الشهر السابق">›</button>
-      <span class="cal-month" id="calMonth">—</span>
-      <button class="cal-nav" id="calNext" aria-label="الشهر التالي">‹</button>
+  <aside>
+    <h2>المشاريع</h2>
+    <p class="hint">كل الملاحظات المسجلة على كل مشروع، على مقياس واحد. الوردي مفتوح، والرمادي مغلق.</p>
+    <div id="projects"></div>
+    <div class="uni">
+      <h2>سجلات Unifier مفتوحة</h2>
+      <p class="hint">NCR وURGE غير المغلقة. ليست ملاحظات موقع، لكنها ما زالت مفتوحة في النظام.</p>
+      <div id="unifier"></div>
     </div>
-    <div class="cal-grid" id="calGrid"></div>
-    <div class="legend">
-      <span><i style="background:var(--c-period-bg);border:1px solid var(--c-period)"></i> أيام الدورة</span>
-      <span><i style="background:#fff;border:1.5px dashed rgba(0,0,0,.3)"></i> متوقّعة</span>
-      <span><i style="background:#fff;outline:2px solid var(--ink);outline-offset:-2px"></i> اليوم</span>
-    </div>
-  </section>
-
-  <!-- السجلّ -->
-  <section class="card">
-    <h2 class="card-title">
-      <span class="ico">📋</span> سجلّ الدورات
-      <small id="periodCount"></small>
-    </h2>
-    <ul class="period-list" id="periodList"></ul>
-  </section>
-
-  <!-- الإعدادات -->
-  <section class="card">
-    <h2 class="card-title"><span class="ico">⚙️</span> الإعدادات</h2>
-    <div class="field">
-      <label for="inName">الاسم <span class="hint">(اختياري)</span></label>
-      <input type="text" id="inName" placeholder="اسمك" autocomplete="off">
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="inCycle">طول الدورة <span class="hint">(يوم)</span></label>
-        <input type="number" id="inCycle" min="15" max="60" step="1">
-      </div>
-      <div class="field">
-        <label for="inPeriod">أيام النزول</label>
-        <input type="number" id="inPeriod" min="1" max="15" step="1">
-      </div>
-    </div>
-    <p class="hint" style="margin:0 0 12px;color:var(--ink-mute);font-size:.79rem">
-      هذه القيم تُستخدم فقط في البداية؛ بعد تسجيل دورتين يعتمد الحساب على بياناتك الحقيقية.
-    </p>
-    <button class="btn btn-ghost btn-block btn-sm" id="btnSaveSettings">حفظ الإعدادات</button>
-  </section>
-
-  <p class="foot">
-    كل بياناتك محفوظة على هذا الجهاز فقط 🔒<br>
-    لا حساب ولا تسجيل دخول ولا إرسال لأي خادم.
-  </p>
+  </aside>
 </main>
+<footer><div class="wrap"><p id="sync"></p><p>تشمل اللوحة ملاحظات نوع Issue (سجلات SOI من المركز الرئيسي) غير المغلقة: بانتظار المعالجة، وقيد المعالجة، والمكتملة التي تنتظر الإغلاق. طلبات الفحص WIR وMIR غير مشمولة. هذه لقطة ثابتة؛ لتحديثها اطلب من Claude: «حدّث ملاحظات WhiteHelmet». ملاحظات المتابعة تُحفظ في هذا المتصفح فقط.</p></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={notes:[],projects:[],meta:null,follow:{},f:'all',p:'all',sort:'old',db:null,ro:false,ready:{n:0,p:0,m:0},pend:false};
+const ST={pending:'بانتظار المعالجة',in_progress:'قيد المعالجة',completed:'مكتملة، بانتظار الإغلاق',open:'مفتوحة'};
+const CAT={HE:'السلامة',QU:'الجودة'};
+const SIG={High:'أهمية عالية',Medium:'أهمية متوسطة',Low:'أهمية منخفضة'};
+const tz='Asia/Riyadh';
+const fmtD=(iso,y)=>{const d=new Date(iso);if(isNaN(d))return '';return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',Object.assign({day:'numeric',month:'long',timeZone:tz},y?{year:'numeric'}:{})).format(d)};
+const fmtT=iso=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:tz}).format(new Date(iso));
+const unit=(n,a,b,c)=>n<=2?a:n<=10?b:c;
+function age(iso){const h=Math.max(0,(Date.now()-Date.parse(iso))/36e5);if(h<24){const n=Math.max(1,Math.floor(h));return [n,unit(n,'ساعة','ساعات','ساعة')]}const d=Math.floor(h/24);return [d,unit(d,'يوم','أيام','يومًا')]}
+const days=iso=>Math.floor((Date.now()-Date.parse(iso))/864e5);
+function countNotes(n){if(n===0)return 'لا توجد ملاحظات مفتوحة';if(n===1)return 'ملاحظة واحدة مفتوحة';if(n===2)return 'ملاحظتان مفتوحتان';return n+(n<=10?' ملاحظات مفتوحة':' ملاحظة مفتوحة')}
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const hq=()=>S.notes.filter(n=>n.kind==='hq');
+const prj=code=>S.projects.find(p=>p.code===code)||{};
 
-<!-- ══════════════ اللوحة المتقدّمة (مخفية تماماً) ══════════════ -->
-<div class="panel" id="advPanel" aria-hidden="true">
-  <div class="panel-header">
-    <div class="wrap" style="padding-bottom:0">
-      <div class="row">
-        <div>
-          <h2>لوحة التخطيط للحمل</h2>
-          <div class="sub" id="panelSub">—</div>
-        </div>
-        <button class="close-x" id="panelClose" aria-label="إغلاق">✕</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <!-- الخلاصة -->
-    <section class="verdict low" id="verdict">
-      <span class="chip" id="verdictChip">—</span>
-      <p class="big" id="verdictBig">—</p>
-      <p class="txt" id="verdictTxt">—</p>
-    </section>
-
-    <!-- العدّادات -->
-    <section class="card">
-      <div class="stats" id="panelStats"></div>
-    </section>
-
-    <!-- أفضل أيام الجماع -->
-    <section class="card">
-      <h2 class="card-title">
-        <span class="ico">🎯</span> أفضل أيام الجماع للحمل
-        <small id="bestCycleLabel"></small>
-      </h2>
-      <div class="days" id="bestDays"></div>
-      <div class="insight good" id="planBox" style="margin-top:12px"></div>
-    </section>
-
-    <!-- تقويم الخصوبة -->
-    <section class="card">
-      <div class="cal-head">
-        <button class="cal-nav" id="pCalPrev" aria-label="الشهر السابق">›</button>
-        <span class="cal-month" id="pCalMonth">—</span>
-        <button class="cal-nav" id="pCalNext" aria-label="الشهر التالي">‹</button>
-      </div>
-      <div class="cal-grid" id="pCalGrid"></div>
-      <div class="legend">
-        <span><i style="background:var(--c-period-bg)"></i> الدورة</span>
-        <span><i style="background:var(--c-fertile-bg)"></i> خصوبة</span>
-        <span><i style="background:var(--c-peak-bg)"></i> ذروة الخصوبة</span>
-        <span><i style="background:var(--c-ovul-bg)"></i> التبويض</span>
-        <span><i style="background:var(--c-wide-bg)"></i> احتمال خصوبة</span>
-      </div>
-    </section>
-
-    <!-- الدورات القادمة -->
-    <section class="card">
-      <h2 class="card-title"><span class="ico">📅</span> الأشهر القادمة</h2>
-      <div class="table-scroll">
-        <table class="fc-table" id="fcTable"></table>
-      </div>
-    </section>
-
-    <!-- تحليل الدورة -->
-    <section class="card">
-      <h2 class="card-title"><span class="ico">📊</span> تحليل الدورة</h2>
-      <div class="stats" id="analysisStats"></div>
-      <div style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;font-size:.83rem;color:var(--ink-soft)">
-          <span>دقة التوقّع</span><strong id="confVal">—</strong>
-        </div>
-        <div class="meter"><i id="confBar" style="width:0"></i></div>
-      </div>
-    </section>
-
-    <!-- رؤى المساعد -->
-    <section class="card">
-      <h2 class="card-title"><span class="ico">🤖</span> قراءة المساعد الذكي</h2>
-      <div class="insights" id="panelInsights"></div>
-    </section>
-
-    <!-- أدوات -->
-    <section class="card">
-      <h2 class="card-title"><span class="ico">🔧</span> أدوات</h2>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="btnSync">رابط المزامنة</button>
-        <button class="btn btn-ghost btn-sm" id="btnChangePin">تغيير الرمز</button>
-      </div>
-      <div id="syncArea" hidden style="margin-top:12px">
-        <p class="hint" style="font-size:.8rem;color:var(--ink-soft);margin:0 0 8px">
-          افتح هذا الرابط على جهازك لنقل البيانات إليه. أعِد توليده كلما أضافت زوجتك دورة جديدة.
-        </p>
-        <textarea class="sync-box" id="syncText" readonly></textarea>
-        <button class="btn btn-ghost btn-block btn-sm" id="btnCopySync" style="margin-top:8px">نسخ الرابط</button>
-      </div>
-      <p class="disclaimer" style="margin-top:14px">
-        <strong>تنبيه:</strong> هذه الحسابات تقديرية مبنية على تواريخ الدورة فقط، وليست بديلاً عن
-        الفحص الطبي أو تحاليل التبويض. أيام الخصوبة قد تختلف من شهر لآخر، ولا تصلح هذه الطريقة
-        كوسيلة لمنع الحمل.
-      </p>
-    </section>
-
-    <div style="height:8px"></div>
-  </div>
-</div>
-
-<!-- نافذة رمز الدخول -->
-<div class="modal" id="pinModal" aria-hidden="true">
-  <div class="modal-box" id="pinBox">
-    <h3 id="pinTitle">أدخل الرمز</h3>
-    <p id="pinHint">٤ أرقام</p>
-    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
-    <div class="keypad" id="keypad">
-      <button data-k="1">١</button><button data-k="2">٢</button><button data-k="3">٣</button>
-      <button data-k="4">٤</button><button data-k="5">٥</button><button data-k="6">٦</button>
-      <button data-k="7">٧</button><button data-k="8">٨</button><button data-k="9">٩</button>
-      <button class="alt" data-k="cancel">إلغاء</button>
-      <button data-k="0">٠</button>
-      <button class="alt" data-k="del">حذف</button>
-    </div>
-    <p class="pin-error" id="pinError"></p>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script src="assets/js/engine.js"></script>
-<script src="assets/js/storage.js"></script>
-<script src="assets/js/ui.js"></script>
-<script src="assets/js/panel.js"></script>
-<script src="assets/js/secret.js"></script>
-<script src="assets/js/app.js"></script>
+function header(){
+  const a=hq(),n=a.length;
+  $('#headline').textContent=n?countNotes(n)+' من المركز الرئيسي':'لا توجد ملاحظات مفتوحة على مشاريعك';
+  const by={};a.forEach(x=>by[x.project]=(by[x.project]||0)+1);
+  const top=Object.entries(by).sort((x,y)=>y[1]-x[1])[0];
+  const old=a.slice().sort((x,y)=>Date.parse(x.created)-Date.parse(y.created))[0];
+  let s='';
+  if(top&&n>1)s+=(top[1]===n?'كلها':top[1]+' منها')+' في '+top[0]+' ('+(prj(top[0]).short||'')+'). ';
+  if(old){const [k,u]=age(old.created);s+='أقدمها '+(old.code||old.rec)+' مفتوحة منذ '+k+' '+u+'.'}
+  $('#sub').textContent=s||'كل ملاحظات المركز الرئيسي على مشاريعك الأربعة مغلقة.';
+  const c=k=>a.filter(x=>x.status===k).length;
+  const od=old?days(old.created):0;
+  const F=[[c('pending'),'بانتظار المعالجة',1],[c('in_progress'),'قيد المعالجة',0],[c('completed'),'بانتظار الإغلاق',0],[od,'يومًا عمر أقدم ملاحظة',0]];
+  $('#figs').innerHTML=F.map(f=>'<div class="fig"><b class="num'+(f[2]&&f[0]?' hot':'')+'">'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('');
+}
+function chips(){
+  const a=hq();const C=[['all','الكل',a.length],['pending',ST.pending],['in_progress',ST.in_progress],['completed','بانتظار الإغلاق']].map(c=>{if(c[2]===undefined)c[2]=a.filter(x=>x.status===c[0]).length;return c});
+  $('#chips').innerHTML=C.map(c=>'<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(S.f===c[0])+'">'+esc(c[1])+'<b>'+c[2]+'</b></button>').join('');
+  const fp=$('#fp');const cur=S.p;
+  fp.innerHTML='<option value="all">كل المشاريع</option>'+S.projects.map(p=>'<option value="'+esc(p.code)+'">'+esc(p.code+' · '+(p.short||''))+'</option>').join('');
+  fp.value=S.projects.some(p=>p.code===cur)?cur:'all';
+}
+function list(){
+  let a=hq();if(S.f!=='all')a=a.filter(n=>n.status===S.f);if(S.p!=='all')a=a.filter(n=>n.project===S.p);
+  a.sort((x,y)=>S.sort==='old'?Date.parse(x.created)-Date.parse(y.created):Date.parse(y.created)-Date.parse(x.created));
+  if(!a.length){$('#notes').innerHTML=S.ready.n?'<li class="empty">لا توجد ملاحظات بهذا التصفية.</li>':'';return}
+  $('#notes').innerHTML=a.map(n=>{
+    const [k,u]=age(n.created);const fo=S.follow[n.uid]||{};const p=prj(n.project);const url=safeUrl(n.link||p.url);
+    const ass=(n.assignees||[]).join('، ')+(n.moreAssignees?' وآخرون':'');
+    return '<li class="note st-'+esc(n.status)+(fo.done?' done':'')+'" data-uid="'+esc(n.uid)+'">'+
+    '<div class="age"><b class="num">'+k+'</b><span>'+u+'</span></div><div>'+
+    '<div class="tags">'+(n.code?'<span class="tag code">'+esc(n.code)+'</span>':'')+(CAT[n.cat]?'<span class="tag">'+CAT[n.cat]+'</span>':'')+'<span class="pill p-'+esc(n.status)+'">'+esc(ST[n.status]||n.status)+'</span>'+(SIG[n.sig]?'<span class="tag">'+SIG[n.sig]+'</span>':'')+'</div>'+
+    '<p class="ttl">'+esc(n.text)+'</p>'+
+    '<p class="meta"><bdi>'+esc(n.project)+'</bdi> · '+esc(p.short||'')+' · السجل <bdi>'+esc(n.rec)+'</bdi> · سُجّلت '+esc(fmtD(n.created))+'</p>'+
+    '<p class="meta">أنشأها <bdi>'+esc(n.creator)+'</bdi>'+(ass?' · المكلفون: <bdi>'+esc(ass)+'</bdi>':'')+'</p>'+
+    '<div class="fu"><label><input type="checkbox" class="fd"'+(fo.done?' checked':'')+(S.ro?' disabled':'')+'> تابعتها'+(fo.done&&fo.at?' ('+esc(fmtD(fo.at))+')':'')+'</label>'+
+    '<input type="text" class="fn" maxlength="500" placeholder="ملاحظتي للمتابعة" aria-label="ملاحظتي للمتابعة" value="'+esc(fo.note||'')+'"'+(S.ro?' disabled':'')+'>'+
+    (url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">افتح في WhiteHelmet</a>':'')+'</div></div></li>'}).join('');
+}
+function side(){
+  const max=Math.max(1,...S.projects.map(p=>p.total||0));
+  $('#projects').innerHTML=S.projects.map(p=>{const open=hq().filter(n=>n.project===p.code).length;const closed=p.closed||0;const tot=p.total||0;const url=safeUrl(p.url);
+    return '<div class="prj"><div class="ph"><b>'+esc(p.code)+'</b><em class="'+(open?'hot':'')+'">'+(open?esc(countNotes(open)):'لا شيء مفتوح')+'</em></div>'+
+    '<div class="pn">'+esc(p.short)+'</div><div class="track"><i class="c" style="width:'+(closed/max*100)+'%"></i><i class="o" style="width:'+(open/max*100)+'%"></i></div>'+
+    '<div class="pf"><span>'+tot+' ملاحظة مسجلة · أُغلق '+(tot?Math.round(closed/tot*100):0)+'%</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">افتح</a>':'')+'</div></div>'}).join('');
+  const un=S.notes.filter(n=>n.kind==='unifier');
+  $('#unifier').innerHTML=un.length?un.map(n=>'<div class="urow"><b>'+esc(n.rec)+'</b> · '+esc(n.type)+' · <bdi>'+esc(n.project)+'</bdi> · '+esc(ST[n.status]||n.status)+' منذ '+esc(fmtD(n.created,true))+' ('+days(n.created)+' يومًا)</div>').join(''):'<p class="hint">لا يوجد.</p>';
+  $('#sync').textContent=S.meta&&S.meta.syncedAt?'آخر سحب من WhiteHelmet: '+fmtT(S.meta.syncedAt)+'.':'';
+}
+function render(){
+  if(document.activeElement&&document.activeElement.classList.contains('fn')){S.pend=true;header();side();return}
+  S.pend=false;header();chips();list();side();
+}
+function state(t){$('#state').textContent=t}
+const timers={};
+function save(uid){lsSet()}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.f=b.dataset.f;chips();list()});
+$('#fp').addEventListener('change',e=>{S.p=e.target.value;list()});
+$('#fs').addEventListener('change',e=>{S.sort=e.target.value;list()});
+$('#notes').addEventListener('change',e=>{if(!e.target.classList.contains('fd'))return;const uid=e.target.closest('.note').dataset.uid;S.follow[uid]=Object.assign({},S.follow[uid],{done:e.target.checked,at:new Date().toISOString()});save(uid);list()});
+$('#notes').addEventListener('input',e=>{if(!e.target.classList.contains('fn'))return;const uid=e.target.closest('.note').dataset.uid;S.follow[uid]=Object.assign({},S.follow[uid],{note:e.target.value,at:(S.follow[uid]||{}).at||new Date().toISOString()});clearTimeout(timers[uid]);timers[uid]=setTimeout(()=>save(uid),900)});
+$('#notes').addEventListener('focusout',e=>{if(e.target.classList.contains('fn'))setTimeout(()=>{if(S.pend&&!(document.activeElement&&document.activeElement.classList.contains('fn')))render()},0)});
+function lsGet(){try{return JSON.parse(localStorage.getItem('pm-follow')||'{}')}catch(e){return {}}}
+function lsSet(){try{localStorage.setItem('pm-follow',JSON.stringify(S.follow))}catch(e){state('تعذّر الحفظ في هذا المتصفح.')}}
+async function boot(){
+  S.follow=lsGet();
+  try{const r=await fetch('data.json',{cache:'no-cache'});const j=await r.json();S.notes=j.notes||[];S.projects=(j.projects||[]).sort((a,b)=>a.order-b.order);S.meta=j.meta||null;S.ready={n:1,p:1,m:1};state('')}catch(e){state('تعذّر تحميل البيانات.')}
+  render();
+}
+render();boot();
+}
+</script>
 </body>
 </html>
