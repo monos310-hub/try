@@ -64,6 +64,11 @@ ol.notes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .fu input[type=text]{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .fu a{font-size:14px;white-space:nowrap}
 .note.done .ttl{color:var(--mut)}
+.tag.cm{background:var(--ink);color:var(--bg);font-weight:600}
+.tag.nc{background:transparent;border:1px dashed var(--bar);color:var(--mut)}
+.tag.late{background:var(--accs);color:var(--acc);font-weight:600}
+.cmt{margin:8px 0 4px;padding:8px 12px;border-inline-start:3px solid var(--ink);background:var(--panel);font-size:15px}
+.cmt small{display:block;color:var(--mut);font-size:13px}
 .empty{padding:32px 0;color:var(--mut)}
 aside h2{font-size:20px;margin:0 0 4px}
 aside .hint{margin:0 0 14px;font-size:14px;color:var(--mut)}
@@ -135,6 +140,7 @@ const unit=(n,a,b,c)=>n<=2?a:n<=10?b:c;
 function age(iso){const h=Math.max(0,(Date.now()-Date.parse(iso))/36e5);if(h<24){const n=Math.max(1,Math.floor(h));return [n,unit(n,'ساعة','ساعات','ساعة')]}const d=Math.floor(h/24);return [d,unit(d,'يوم','أيام','يومًا')]}
 const days=iso=>Math.floor((Date.now()-Date.parse(iso))/864e5);
 function countNotes(n){if(n===0)return 'لا توجد ملاحظات مفتوحة';if(n===1)return 'ملاحظة واحدة مفتوحة';if(n===2)return 'ملاحظتان مفتوحتان';return n+(n<=10?' ملاحظات مفتوحة':' ملاحظة مفتوحة')}
+function countCm(n){if(!n)return 'بدون تعليقات';if(n===1)return 'تعليق واحد';if(n===2)return 'تعليقان';return n+(n<=10?' تعليقات':' تعليقًا')}
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const hq=()=>S.notes.filter(n=>n.kind==='hq');
 const prj=code=>S.projects.find(p=>p.code===code)||{};
@@ -155,14 +161,14 @@ function header(){
   $('#figs').innerHTML=F.map(f=>'<div class="fig"><b class="num'+(f[2]&&f[0]?' hot':'')+'">'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('');
 }
 function chips(){
-  const a=hq();const C=[['all','الكل',a.length],['pending',ST.pending],['in_progress',ST.in_progress],['completed','بانتظار الإغلاق']].map(c=>{if(c[2]===undefined)c[2]=a.filter(x=>x.status===c[0]).length;return c});
+  const a=hq();const C=[['all','الكل',a.length],['pending',ST.pending],['in_progress',ST.in_progress],['completed','بانتظار الإغلاق'],['cm','فيها تعليقات',a.filter(x=>x.comments>0).length]].map(c=>{if(c[2]===undefined)c[2]=a.filter(x=>x.status===c[0]).length;return c});
   $('#chips').innerHTML=C.map(c=>'<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(S.f===c[0])+'">'+esc(c[1])+'<b>'+c[2]+'</b></button>').join('');
   const fp=$('#fp');const cur=S.p;
   fp.innerHTML='<option value="all">كل المشاريع</option>'+S.projects.map(p=>'<option value="'+esc(p.code)+'">'+esc(p.code+' · '+(p.short||''))+'</option>').join('');
   fp.value=S.projects.some(p=>p.code===cur)?cur:'all';
 }
 function list(){
-  let a=hq();if(S.f!=='all')a=a.filter(n=>n.status===S.f);if(S.p!=='all')a=a.filter(n=>n.project===S.p);
+  let a=hq();if(S.f==='cm')a=a.filter(n=>n.comments>0);else if(S.f!=='all')a=a.filter(n=>n.status===S.f);if(S.p!=='all')a=a.filter(n=>n.project===S.p);
   a.sort((x,y)=>S.sort==='old'?Date.parse(x.created)-Date.parse(y.created):Date.parse(y.created)-Date.parse(x.created));
   if(!a.length){$('#notes').innerHTML=S.ready.n?'<li class="empty">لا توجد ملاحظات بهذا التصفية.</li>':'';return}
   $('#notes').innerHTML=a.map(n=>{
@@ -170,8 +176,8 @@ function list(){
     const ass=(n.assignees||[]).join('، ')+(n.moreAssignees?' وآخرون':'');
     return '<li class="note st-'+esc(n.status)+(fo.done?' done':'')+'" data-uid="'+esc(n.uid)+'">'+
     '<div class="age"><b class="num">'+k+'</b><span>'+u+'</span></div><div>'+
-    '<div class="tags">'+(n.code?'<span class="tag code">'+esc(n.code)+'</span>':'')+(CAT[n.cat]?'<span class="tag">'+CAT[n.cat]+'</span>':'')+'<span class="pill p-'+esc(n.status)+'">'+esc(ST[n.status]||n.status)+'</span>'+(SIG[n.sig]?'<span class="tag">'+SIG[n.sig]+'</span>':'')+'</div>'+
-    '<p class="ttl">'+esc(n.text)+'</p>'+
+    '<div class="tags">'+(n.code?'<span class="tag code">'+esc(n.code)+'</span>':'')+(CAT[n.cat]?'<span class="tag">'+CAT[n.cat]+'</span>':'')+'<span class="pill p-'+esc(n.status)+'">'+esc(ST[n.status]||n.status)+'</span>'+(SIG[n.sig]?'<span class="tag">'+SIG[n.sig]+'</span>':'')+(typeof n.comments==='number'?'<span class="tag '+(n.comments?'cm':'nc')+'">'+countCm(n.comments)+'</span>':'')+(n.due?((Date.now()>Date.parse(n.due)&&n.status!=='completed')?'<span class="tag late">متأخرة عن موعد '+esc(fmtD(n.due))+'</span>':'<span class="tag">الموعد '+esc(fmtD(n.due))+'</span>'):'')+'</div>'+
+    '<p class="ttl">'+esc(n.text)+'</p>'+(n.lastComment&&n.lastComment.text?'<div class="cmt"><small>آخر تعليق: <bdi>'+esc(n.lastComment.by)+'</bdi> · '+esc(fmtD(n.lastComment.at))+(n.lastComment.attachments?' · مرفق '+esc(n.lastComment.attachments):'')+'</small>'+esc(n.lastComment.text)+'</div>':'')+
     '<p class="meta"><bdi>'+esc(n.project)+'</bdi> · '+esc(p.short||'')+' · السجل <bdi>'+esc(n.rec)+'</bdi> · سُجّلت '+esc(fmtD(n.created))+'</p>'+
     '<p class="meta">أنشأها <bdi>'+esc(n.creator)+'</bdi>'+(ass?' · المكلفون: <bdi>'+esc(ass)+'</bdi>':'')+'</p>'+
     '<div class="fu"><label><input type="checkbox" class="fd"'+(fo.done?' checked':'')+(S.ro?' disabled':'')+'> تابعتها'+(fo.done&&fo.at?' ('+esc(fmtD(fo.at))+')':'')+'</label>'+

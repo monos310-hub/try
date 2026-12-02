@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-02T12:23:00+03:00"
+  "syncedAt": "2026-12-02T12:33:00+03:00"
  },
  "projects": [
   {
@@ -50,11 +50,15 @@
    "created": "2026-12-02T08:38:00+03:00",
    "creator": "Majed M. Alshahrani",
    "assignees": [
+    "Mohamed A. Haroun",
     "Kareem mohamed elsayed",
-    "Mohammed A. Aljohani",
-    "Shaker Al-Haqbani"
+    "Muhammad A. Siddiq",
+    "Shaker Al-Haqbani",
+    "Mohammed A. Aljohani"
    ],
-   "moreAssignees": true
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-04T08:36:00+03:00"
   },
   {
    "uid": "WH-7B5z",
@@ -69,11 +73,15 @@
    "created": "2026-12-01T10:59:00+03:00",
    "creator": "Muath Alshehri",
    "assignees": [
-    "Shaker Al-Haqbani",
+    "Farrag M. Kamel",
+    "Alaaelden Mohamed Shehata",
+    "Muhammad A. Siddiq",
     "Mohammed A. Aljohani",
-    "Farrag M. Kamel"
+    "Shaker Al-Haqbani"
    ],
-   "moreAssignees": true
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-02T10:53:00+03:00"
   },
   {
    "uid": "WH-uUyQ",
@@ -90,9 +98,12 @@
    "assignees": [
     "Shaker Al-Haqbani",
     "Ahmed Mohamed Amin",
-    "Alaaelden Mohamed Shehata"
+    "Alaaelden Mohamed Shehata",
+    "Mohammed A. Aljohani"
    ],
-   "moreAssignees": true
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-02T16:20:00+03:00"
   },
   {
    "uid": "WH-9wBW",
@@ -102,16 +113,25 @@
    "code": "QUA-042",
    "cat": "QU",
    "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-11-30T10:11:00+03:00",
    "creator": "Fahad M. Alkahatani",
    "assignees": [
-    "Shaker Al-Haqbani",
+    "Mohamed A. Haroun",
+    "Kareem mohamed elsayed",
     "Ahmed B. Amin",
-    "Kareem mohamed elsayed"
+    "Shaker Al-Haqbani"
    ],
-   "moreAssignees": true
+   "moreAssignees": false,
+   "comments": 1,
+   "due": "2026-12-01T10:08:00+03:00",
+   "lastComment": {
+    "by": "Muhammad A. Siddiq",
+    "at": "2026-12-02T08:38:00+03:00",
+    "text": "تم ازاله ناتج الحفر",
+    "attachments": 1
+   }
   },
   {
    "uid": "WH-RC8J",
@@ -126,11 +146,15 @@
    "created": "2026-11-30T10:02:00+03:00",
    "creator": "Fahad M. Alkahatani",
    "assignees": [
+    "Muhammad A. Siddiq",
     "Shaker Al-Haqbani",
-    "Ahmed B. Amin",
-    "Mohamed A. Haroun"
+    "Kareem mohamed elsayed",
+    "Mohamed A. Haroun",
+    "Ahmed B. Amin"
    ],
-   "moreAssignees": true
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-01T09:58:00+03:00"
   },
   {
    "uid": "WH-H6qI",
@@ -147,9 +171,18 @@
    "assignees": [
     "Ahmed Mohamed Amin",
     "Mohammed A. Aljohani",
-    "Shaker Al-Haqbani"
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed"
    ],
-   "moreAssignees": true
+   "moreAssignees": false,
+   "comments": 1,
+   "due": "2026-12-03T11:30:00+03:00",
+   "lastComment": {
+    "by": "Ahmed Mohamed Amin",
+    "at": "2026-11-30T13:44:00+03:00",
+    "text": "تم رفع درجة الحراره للخلطة الاسفلتية بالموقع وبأنتظار نتائج اختبار العينات",
+    "attachments": 1
+   }
   },
   {
    "uid": "WH-NEI2SZJF",
