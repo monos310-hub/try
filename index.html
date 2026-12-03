@@ -67,7 +67,11 @@ ol.notes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .tag.cm{background:var(--ink);color:var(--bg);font-weight:600}
 .tag.nc{background:transparent;border:1px dashed var(--bar);color:var(--mut)}
 .tag.late{background:var(--accs);color:var(--acc);font-weight:600}
-.cmt{margin:8px 0 4px;padding:8px 12px;border-inline-start:3px solid var(--ink);background:var(--panel);font-size:15px}
+button.tag{font:inherit;font-size:13px;border:0;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px}
+button.tag.cm::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+button.tag.cm[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:3px}
+.cmts{margin:8px 0 4px;padding:0;list-style:none}
+.cmt{margin:0 0 6px;padding:8px 12px;border-inline-start:3px solid var(--ink);background:var(--panel);font-size:15px}
 .cmt small{display:block;color:var(--mut);font-size:13px}
 .empty{padding:32px 0;color:var(--mut)}
 aside h2{font-size:20px;margin:0 0 4px}
@@ -129,7 +133,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={notes:[],projects:[],meta:null,follow:{},f:'all',p:'all',sort:'old',db:null,ro:false,ready:{n:0,p:0,m:0},pend:false};
+const S={openCm:new Set(),notes:[],projects:[],meta:null,follow:{},f:'all',p:'all',sort:'old',db:null,ro:false,ready:{n:0,p:0,m:0},pend:false};
 const ST={pending:'بانتظار المعالجة',in_progress:'قيد المعالجة',completed:'مكتملة، بانتظار الإغلاق',open:'مفتوحة'};
 const CAT={HE:'السلامة',QU:'الجودة'};
 const SIG={High:'أهمية عالية',Medium:'أهمية متوسطة',Low:'أهمية منخفضة'};
@@ -176,8 +180,8 @@ function list(){
     const ass=(n.assignees||[]).join('، ')+(n.moreAssignees?' وآخرون':'');
     return '<li class="note st-'+esc(n.status)+(fo.done?' done':'')+'" data-uid="'+esc(n.uid)+'">'+
     '<div class="age"><b class="num">'+k+'</b><span>'+u+'</span></div><div>'+
-    '<div class="tags">'+(n.code?'<span class="tag code">'+esc(n.code)+'</span>':'')+(CAT[n.cat]?'<span class="tag">'+CAT[n.cat]+'</span>':'')+'<span class="pill p-'+esc(n.status)+'">'+esc(ST[n.status]||n.status)+'</span>'+(SIG[n.sig]?'<span class="tag">'+SIG[n.sig]+'</span>':'')+(typeof n.comments==='number'?'<span class="tag '+(n.comments?'cm':'nc')+'">'+countCm(n.comments)+'</span>':'')+(n.due?((Date.now()>Date.parse(n.due)&&n.status!=='completed')?'<span class="tag late">متأخرة عن موعد '+esc(fmtD(n.due))+'</span>':'<span class="tag">الموعد '+esc(fmtD(n.due))+'</span>'):'')+'</div>'+
-    '<p class="ttl">'+esc(n.text)+'</p>'+(n.lastComment&&n.lastComment.text?'<div class="cmt"><small>آخر تعليق: <bdi>'+esc(n.lastComment.by)+'</bdi> · '+esc(fmtD(n.lastComment.at))+(n.lastComment.attachments?' · مرفق '+esc(n.lastComment.attachments):'')+'</small>'+esc(n.lastComment.text)+'</div>':'')+
+    '<div class="tags">'+(n.code?'<span class="tag code">'+esc(n.code)+'</span>':'')+(CAT[n.cat]?'<span class="tag">'+CAT[n.cat]+'</span>':'')+'<span class="pill p-'+esc(n.status)+'">'+esc(ST[n.status]||n.status)+'</span>'+(SIG[n.sig]?'<span class="tag">'+SIG[n.sig]+'</span>':'')+(typeof n.comments==='number'?(n.comments?'<button type="button" class="tag cm" aria-expanded="'+S.openCm.has(n.uid)+'" aria-controls="cm-'+esc(n.uid)+'">'+countCm(n.comments)+'</button>':'<span class="tag nc">بدون تعليقات</span>'):'')+(n.due?((Date.now()>Date.parse(n.due)&&n.status!=='completed')?'<span class="tag late">متأخرة عن موعد '+esc(fmtD(n.due))+'</span>':'<span class="tag">الموعد '+esc(fmtD(n.due))+'</span>'):'')+'</div>'+
+    '<p class="ttl">'+esc(n.text)+'</p>'+(n.comments&&S.openCm.has(n.uid)?'<ol class="cmts" id="cm-'+esc(n.uid)+'">'+((n.commentsList&&n.commentsList.length)?n.commentsList:(n.lastComment?[n.lastComment]:[])).map(c=>'<li class="cmt"><small><bdi>'+esc(c.by)+'</bdi> · '+esc(fmtD(c.at))+(c.attachments?' · مرفقات: '+esc(c.attachments):'')+'</small>'+esc(c.text)+'</li>').join('')+(((n.commentsList||[]).length||(n.lastComment?1:0))<n.comments?'<li class="cmt"><small>باقي التعليقات في WhiteHelmet.</small></li>':'')+'</ol>':'')+
     '<p class="meta"><bdi>'+esc(n.project)+'</bdi> · '+esc(p.short||'')+' · السجل <bdi>'+esc(n.rec)+'</bdi> · سُجّلت '+esc(fmtD(n.created))+'</p>'+
     '<p class="meta">أنشأها <bdi>'+esc(n.creator)+'</bdi>'+(ass?' · المكلفون: <bdi>'+esc(ass)+'</bdi>':'')+'</p>'+
     '<div class="fu"><label><input type="checkbox" class="fd"'+(fo.done?' checked':'')+(S.ro?' disabled':'')+'> تابعتها'+(fo.done&&fo.at?' ('+esc(fmtD(fo.at))+')':'')+'</label>'+
@@ -201,6 +205,7 @@ function render(){
 function state(t){$('#state').textContent=t}
 const timers={};
 function save(uid){lsSet()}
+$('#notes').addEventListener('click',e=>{const b=e.target.closest('button.tag.cm');if(!b)return;const uid=b.closest('.note').dataset.uid;S.openCm.has(uid)?S.openCm.delete(uid):S.openCm.add(uid);list()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.f=b.dataset.f;chips();list()});
 $('#fp').addEventListener('change',e=>{S.p=e.target.value;list()});
 $('#fs').addEventListener('change',e=>{S.sort=e.target.value;list()});
