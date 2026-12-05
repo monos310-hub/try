@@ -180,7 +180,7 @@ function render(){
   $('#headline').textContent=all.active?(qat(all.active)+' مفتوحًا في بنية'+(all.miss?'، منها '+all.miss+' غير مرسومة على الخريطة':'')):'لا توجد قطاعات مفتوحة في بنية';
   $('#sub').textContent=(withAct.length?'القطاعات النشطة في '+withAct.map(p=>p.code).join(' و')+'. ':'')+'جاري التنفيذ على الخرائط: '+qat(all.prog)+' في '+P.filter(p=>p.inprog.length).length+' مشاريع.';
   $('#figs').innerHTML=[[all.active,'قطاع نشط في بنية',0],[all.miss,'نشط وغير مرسوم',all.miss],[all.prog,'جارٍ على الخريطة',0],[all.gap,'معتمد وغير مرسوم',all.gap]].map(f=>'<div class="fig"><b class="num'+(f[2]?' hot':'')+'">'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
-  $('#chips').innerHTML=[['all','كل المشاريع',all.active]].concat(P.map(p=>[p.code,p.short,p.active.length])).map(c=>'<button class="chip" data-p="'+esc(c[0])+'" aria-pressed="'+(sel===c[0])+'" title="'+esc(c[0]==='all'?'':c[0])+'">'+esc(c[1])+'<b>'+c[2]+'</b></button>').join('');
+  $('#chips').innerHTML=[['all','كل المشاريع',all.active]].concat(P.map(p=>[p.code,p.label||p.short,p.active.length])).map(c=>'<button class="chip" data-p="'+esc(c[0])+'" aria-pressed="'+(sel===c[0])+'" title="'+esc(c[0]==='all'?'':c[0])+'">'+esc(c[1])+'<b>'+c[2]+'</b></button>').join('');
   $('#projects').innerHTML=P.filter(p=>sel==='all'||p.code===sel).map(project).join('');
   $('#sync').textContent=D.meta&&D.meta.syncedAt?'آخر سحب من بوابة الخرائط: '+fmt(D.meta.syncedAt,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'.':'';
 }
