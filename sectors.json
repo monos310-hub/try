@@ -293,7 +293,8 @@
      "streets": []
     }
    ],
-   "label": "حوطة المرحلة الثالثة"
+   "label": "حوطة المرحلة الثالثة",
+   "mid": "1D3vkFBqcSOQAm3O9xw49MpAX52OwBbI"
   },
   {
    "code": "P1652",
@@ -739,7 +740,8 @@
      ]
     }
    ],
-   "label": "حوطة المرحلة الثانية"
+   "label": "حوطة المرحلة الثانية",
+   "mid": "1C-PY_iVcnQlxAJF0lXViGON8A7rTYuQ"
   },
   {
    "code": "P1791",
@@ -839,7 +841,8 @@
      ]
     }
    ],
-   "label": "مشروع الحريق"
+   "label": "مشروع الحريق",
+   "mid": "1dD-lq8wOz6A4mM_C8s6As2EjxDmWfO4"
   },
   {
    "code": "P1616",
@@ -922,7 +925,8 @@
    },
    "active": [],
    "inprog": [],
-   "label": "حوطة المرحلة الأولى"
+   "label": "حوطة المرحلة الأولى",
+   "mid": "16oWV6l38h8ZnXXis0wvZOpRQviU1YVA"
   }
  ]
 }
