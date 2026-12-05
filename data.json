@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-03T12:10:00+03:00"
+  "syncedAt": "2026-12-05T16:58:00+03:00"
  },
  "projects": [
   {
@@ -8,7 +8,7 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 72,
-   "closed": 68,
+   "closed": 71,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
@@ -59,75 +59,6 @@
    "moreAssignees": false,
    "comments": 0,
    "due": "2026-12-04T10:51:00+03:00"
-  },
-  {
-   "uid": "WH-qZ7g",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000086",
-   "code": "HSE-024",
-   "cat": "HE",
-   "text": "تشوين المواد والأنابيب داخل موقع العمل بطريقة غير آمنة (رصّ غير مستقر، أو على حافة الحفرية، أو في ممرات العمال والمعدات)",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-03T07:51:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Alaaelden Mohamed Shehata",
-    "Mohamed S. Elzayed",
-    "Shaker Al-Haqbani",
-    "Mohamed A. Haroun",
-    "Muhammad A. Siddiq",
-    "Kareem mohamed elsayed"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-05T07:48:00+03:00"
-  },
-  {
-   "uid": "WH-ECVF",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000085",
-   "code": "HSE-007",
-   "cat": "HE",
-   "text": "تراكم المخلفات داخل الموقع بما يسبب خطر التعثر أو الحريق أو تشوهاً بصرياً",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-03T07:40:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Kareem mohamed elsayed",
-    "Alaaelden Mohamed Shehata",
-    "Muhammad A. Siddiq",
-    "Mohamed A. Haroun",
-    "Shaker Al-Haqbani"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-05T07:38:00+03:00"
-  },
-  {
-   "uid": "WH-poxP",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000084",
-   "code": "HSE-040",
-   "cat": "HE",
-   "text": "نقص أو تلف أو اتساخ اللوحات الإرشادية والتحذيرية العاكسة في منطقة العمل والمسارات البديلة",
-   "status": "completed",
-   "sig": "Medium",
-   "created": "2026-12-03T07:36:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Muhammad A. Siddiq",
-    "Alaaelden Mohamed Shehata"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-05T07:33:00+03:00"
   },
   {
    "uid": "WH-H6qI",
