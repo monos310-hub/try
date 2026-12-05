@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a project manager's daily check of HQ site notes, calm and exact
-   IDEA the site inspector's punch list: each open note one line, its age hung large in the margin
-   PICTURE the open-notes list itself with large hanging ages; beside it the four projects as bars on one shared scale
-   COLOUR oxford blue band, white panels, magenta for what is still open; night #070f26
+/* VOICE work: the project manager's morning desk, one glance before the day starts
+   IDEA a site office pin-board: one card per sub-page, each card showing the one number that matters and what needs action
+   PICTURE the row of section cards itself, each led by a large figure, with its most urgent items listed under it
+   COLOUR oxford blue band, white panels, magenta for overdue and open; night #070f26
    TYPE Readex Pro 700 for titles and figures + IBM Plex Sans Arabic for text
-   LAYOUT laptop: band with headline and four figures, then list (2/3) beside projects (1/3); phone: band, list, projects */
+   LAYOUT laptop: band with date and headline, then cards in a grid of two; phone: band, then cards stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1630,#e9edf7);--mut:light-dark(#525c74,#9ea9c6);--line:light-dark(#e2e6ee,#1c2a52);--panel:light-dark(#f4f6fa,#0c1736);--band:light-dark(#0b1f4b,#0e2257);--acc:light-dark(#d10f58,#ff5c93);--accs:light-dark(#fde8f0,#3a0d24);--blue:light-dark(#2b4c9b,#8aa6ec);--bar:light-dark(#c3cde3,#2c3c6c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -23,203 +23,137 @@ h1,h2,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
 a{color:var(--blue)}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
 .top{background:var(--band);color:#fff;padding-block:clamp(24px,3.5vw,44px)}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
-h1{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;font-weight:700}
-.sub{margin:0;color:#c9d3ec;max-width:60ch}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #34508f}
-.fig{padding:12px 12px 0 0;border-inline-start:1px solid #34508f}
-.fig:first-child{border-inline-start:0;padding-inline-start:0}
-.fig .num{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:700;line-height:1.1}
-.fig .num.hot{color:#ff6a9c}
-.fig span{font-size:14px;color:#c9d3ec}
-main.wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;padding-block:28px 40px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip b{font-weight:600;margin-inline-start:6px}
-select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.bar .sp{flex:1}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#state{margin:0 0 12px;color:var(--mut)}#state:empty{display:none}
-ol.notes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.note{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.age{text-align:center;padding-top:2px}
-.age .num{display:block;font-size:38px;font-weight:700;line-height:1;color:var(--acc)}
-.note.st-completed .age .num,.note.done .age .num{color:var(--mut)}
-.age span{font-size:13px;color:var(--mut)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
-.tag{padding:2px 9px;border-radius:5px;background:var(--panel);white-space:nowrap}
-.code{font-weight:600;direction:ltr;unicode-bidi:isolate}
-.pill{padding:2px 9px;border-radius:5px;white-space:nowrap;font-weight:500}
-.p-pending{background:var(--acc);color:#fff}
-.p-in_progress{background:var(--accs);color:var(--acc)}
-.p-completed{border:1px solid var(--bar);color:var(--mut)}
-.p-open{background:var(--acc);color:#fff}
-.ttl{margin:8px 0 6px;font-size:17px;font-weight:500;line-height:1.55}
-.meta{margin:0;font-size:14px;color:var(--mut)}
-.meta bdi{color:var(--ink)}
-.fu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-.fu label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
-.fu input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
-.fu input[type=text]{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.fu a{font-size:14px;white-space:nowrap}
-.note.done .ttl{color:var(--mut)}
-.tag.cm{background:var(--ink);color:var(--bg);font-weight:600}
-.tag.nc{background:transparent;border:1px dashed var(--bar);color:var(--mut)}
-.tag.late{background:var(--accs);color:var(--acc);font-weight:600}
-button.tag{font:inherit;font-size:13px;border:0;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px}
-button.tag.cm::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}
-button.tag.cm[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:3px}
-.cmts{margin:8px 0 4px;padding:0;list-style:none}
-.cmt{margin:0 0 6px;padding:8px 12px;border-inline-start:3px solid var(--ink);background:var(--panel);font-size:15px}
-.cmt small{display:block;color:var(--mut);font-size:13px}
-.empty{padding:32px 0;color:var(--mut)}
-aside h2{font-size:20px;margin:0 0 4px}
-aside .hint{margin:0 0 14px;font-size:14px;color:var(--mut)}
-.prj{padding:12px 0;border-top:1px solid var(--line)}
-.ph{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
-.ph b{font-family:"Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
-.ph em{font-style:normal;font-size:14px;white-space:nowrap;color:var(--mut)}
-.ph em.hot{color:var(--acc);font-weight:600}
-.pn{font-size:14px;margin:2px 0 8px}
-.track{display:flex;height:12px;background:var(--panel);border-radius:3px;overflow:hidden}
-.track i{display:block;height:100%}
-.track .c{background:var(--bar)}.track .o{background:var(--acc)}
-.pf{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:6px}
-.uni{margin-top:28px}
-.urow{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
-.urow b{direction:ltr;unicode-bidi:isolate}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .wrap{padding-block:18px 28px}
-footer p{margin:0 0 6px;max-width:90ch}
-@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}main.wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-inline-start:0;padding-inline-start:0}.note{grid-template-columns:56px minmax(0,1fr);gap:12px}.age .num{font-size:30px}.bar .sp{display:none}}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.today{margin:0 0 6px;color:#c9d3ec;font-size:15px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance;font-weight:700;max-width:22ch}
+.sub{margin:10px 0 0;color:#c9d3ec;max-width:60ch}
+.tally{display:flex;gap:0;border-top:1px solid #34508f}
+.tally div{padding:10px 18px 0 0;border-inline-start:1px solid #34508f;min-width:110px}
+.tally div:first-child{border-inline-start:0;padding-inline-start:0}
+.tally .num{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:700;line-height:1.1}
+.tally .hot{color:#ff6a9c}
+.tally span{font-size:14px;color:#c9d3ec}
+main.wrap{padding-block:28px 44px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:6px;padding:20px 22px 18px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.ch{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ch h2{font-size:21px;margin:0;line-height:1.3}
+.ch small{color:var(--mut);font-size:13px;white-space:nowrap}
+.lead{display:flex;gap:18px;align-items:center}
+.lead .num{font-size:clamp(52px,6vw,72px);font-weight:700;line-height:.95;color:var(--acc)}
+.lead .num.zero{color:var(--mut)}
+.lead p{margin:0;font-size:16px;line-height:1.5}
+.lead p b{color:var(--acc);font-weight:600}
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.stat div{padding:8px 0;text-align:center;border-inline-start:1px solid var(--line)}
+.stat div:first-child{border-inline-start:0}
+.stat b{display:block;font-family:"Readex Pro",sans-serif;font-size:22px}
+.stat span{font-size:13px;color:var(--mut)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.items li:last-child{border-bottom:0}
+.code{font-weight:600;direction:ltr;unicode-bidi:isolate;background:var(--panel);padding:1px 8px;border-radius:5px;font-size:13px;white-space:nowrap}
+.items .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.late{color:var(--acc);font-weight:600;font-size:13px;white-space:nowrap}
+.ok{color:var(--mut);font-size:13px;white-space:nowrap}
+.prj{display:flex;flex-wrap:wrap;gap:6px}
+.prj span{font-size:13px;padding:2px 9px;border-radius:5px;background:var(--panel);white-space:nowrap}
+.prj span.hot{background:var(--accs);color:var(--acc);font-weight:600}
+.prj bdi{direction:ltr}
+.go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.go a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card.new{border-style:dashed;border-top-width:1px;justify-content:center;color:var(--mut);min-height:220px}
+.card.new h2{color:var(--ink);font-size:19px;margin:0}
+.card.new p{margin:0;max-width:44ch}
+.card.new ul{margin:0;padding-inline-start:20px;font-size:15px}
+#state{color:var(--mut);margin:0 0 16px}#state:empty{display:none}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tally div{min-width:0;flex:1;padding-inline-end:10px}.stat b{font-size:19px}.lead{gap:12px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <div>
-      <h1 id="headline">ملاحظات المركز الرئيسي على مشاريعك</h1>
-      <p class="sub" id="sub">من خانة Transaction Management في WhiteHelmet.</p>
+      <p class="today" id="today"></p>
+      <h1 id="headline">لوحة مدير المشروع</h1>
+      <p class="sub" id="sub">ملخص كل الأقسام في مكان واحد.</p>
     </div>
-    <div class="figs" id="figs"></div>
+    <div class="tally" id="tally"></div>
   </div>
 </header>
 <main class="wrap">
-  <section aria-label="الملاحظات المفتوحة">
-    <div class="bar" id="chips"></div>
-    <div class="bar">
-      <select id="fp" aria-label="المشروع"><option value="all">كل المشاريع</option></select>
-      <select id="fs" aria-label="الترتيب"><option value="old">الأقدم أولًا</option><option value="new">الأحدث أولًا</option></select>
-      <span class="sp"></span>
-    </div>
-    <p id="state">جارٍ تحميل الملاحظات…</p>
-    <ol class="notes" id="notes"></ol>
-  </section>
-  <aside>
-    <h2>المشاريع</h2>
-    <p class="hint">كل الملاحظات المسجلة على كل مشروع، على مقياس واحد. الوردي مفتوح، والرمادي مغلق.</p>
-    <div id="projects"></div>
-    <div class="uni">
-      <h2>سجلات Unifier مفتوحة</h2>
-      <p class="hint">NCR وURGE غير المغلقة. ليست ملاحظات موقع، لكنها ما زالت مفتوحة في النظام.</p>
-      <div id="unifier"></div>
-    </div>
-  </aside>
+  <p id="state">جارٍ تحميل الملخص…</p>
+  <div class="cards" id="cards"></div>
 </main>
-<footer><div class="wrap"><p id="sync"></p><p>تشمل اللوحة ملاحظات نوع Issue (سجلات SOI من المركز الرئيسي) غير المغلقة: بانتظار المعالجة، وقيد المعالجة، والمكتملة التي تنتظر الإغلاق. طلبات الفحص WIR وMIR غير مشمولة. هذه لقطة ثابتة؛ لتحديثها اطلب من Claude: «حدّث ملاحظات WhiteHelmet». ملاحظات المتابعة تُحفظ في هذا المتصفح فقط.</p></div></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={openCm:new Set(),notes:[],projects:[],meta:null,follow:{},f:'all',p:'all',sort:'old',db:null,ro:false,ready:{n:0,p:0,m:0},pend:false};
-const ST={pending:'بانتظار المعالجة',in_progress:'قيد المعالجة',completed:'مكتملة، بانتظار الإغلاق',open:'مفتوحة'};
-const CAT={HE:'السلامة',QU:'الجودة'};
-const SIG={High:'أهمية عالية',Medium:'أهمية متوسطة',Low:'أهمية منخفضة'};
 const tz='Asia/Riyadh';
-const fmtD=(iso,y)=>{const d=new Date(iso);if(isNaN(d))return '';return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',Object.assign({day:'numeric',month:'long',timeZone:tz},y?{year:'numeric'}:{})).format(d)};
-const fmtT=iso=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:tz}).format(new Date(iso));
-const unit=(n,a,b,c)=>n<=2?a:n<=10?b:c;
-function age(iso){const h=Math.max(0,(Date.now()-Date.parse(iso))/36e5);if(h<24){const n=Math.max(1,Math.floor(h));return [n,unit(n,'ساعة','ساعات','ساعة')]}const d=Math.floor(h/24);return [d,unit(d,'يوم','أيام','يومًا')]}
+const fmt=(iso,o)=>{const d=new Date(iso);return isNaN(d)?'':new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',Object.assign({timeZone:tz},o)).format(d)};
+const fmtD=iso=>fmt(iso,{day:'numeric',month:'long'});
+const fmtT=iso=>fmt(iso,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const days=iso=>Math.floor((Date.now()-Date.parse(iso))/864e5);
+const dWord=n=>n<=2?'يوم':n<=10?'أيام':'يومًا';
 function countNotes(n){if(n===0)return 'لا توجد ملاحظات مفتوحة';if(n===1)return 'ملاحظة واحدة مفتوحة';if(n===2)return 'ملاحظتان مفتوحتان';return n+(n<=10?' ملاحظات مفتوحة':' ملاحظة مفتوحة')}
-function countCm(n){if(!n)return 'بدون تعليقات';if(n===1)return 'تعليق واحد';if(n===2)return 'تعليقان';return n+(n<=10?' تعليقات':' تعليقًا')}
-const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
-const hq=()=>S.notes.filter(n=>n.kind==='hq');
-const prj=code=>S.projects.find(p=>p.code===code)||{};
+const lateTxt=n=>n<1?'متأخرة اليوم':n===1?'متأخرة يومًا':n===2?'متأخرة يومين':'متأخرة '+n+' '+dWord(n);
+const late=n=>n.due&&Date.now()>Date.parse(n.due)&&n.status!=='completed';
 
-function header(){
-  const a=hq(),n=a.length;
-  $('#headline').textContent=n?countNotes(n)+' من المركز الرئيسي':'لا توجد ملاحظات مفتوحة على مشاريعك';
-  const by={};a.forEach(x=>by[x.project]=(by[x.project]||0)+1);
-  const top=Object.entries(by).sort((x,y)=>y[1]-x[1])[0];
-  const old=a.slice().sort((x,y)=>Date.parse(x.created)-Date.parse(y.created))[0];
-  let s='';
-  if(top&&n>1)s+=(top[1]===n?'كلها':top[1]+' منها')+' في '+top[0]+' ('+(prj(top[0]).short||'')+'). ';
-  if(old){const [k,u]=age(old.created);s+='أقدمها '+(old.code||old.rec)+' مفتوحة منذ '+k+' '+u+'.'}
-  $('#sub').textContent=s||'كل ملاحظات المركز الرئيسي على مشاريعك الأربعة مغلقة.';
-  const c=k=>a.filter(x=>x.status===k).length;
-  const od=old?days(old.created):0;
-  const F=[[c('pending'),'بانتظار المعالجة',1],[c('in_progress'),'قيد المعالجة',0],[c('completed'),'بانتظار الإغلاق',0],[od,'يومًا عمر أقدم ملاحظة',0]];
-  $('#figs').innerHTML=F.map(f=>'<div class="fig"><b class="num'+(f[2]&&f[0]?' hot':'')+'">'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('');
+/* Each sub-page registers one entry here. To add a page later: add an object with
+   id, title, href, load() returning its data, and summary(data) returning
+   {count, countLabel, lead, stats:[[value,label]], items:[{code,text,flag,hot}], chips:[{label,hot}], synced, attention, headline}. */
+const SECTIONS=[
+{
+  id:'whitehelmet',title:'ملاحظات المركز الرئيسي',source:'WhiteHelmet',href:'notes.html',
+  load:async()=>{
+    try{const db=window.claude&&await window.claude.use('db');if(db){const [n,p,m]=await Promise.all([db.collection('notes').get(),db.collection('projects').orderBy('order').get(),db.doc('wh/meta').get()]);return {notes:n.docs.map(d=>Object.assign({},d.data(),{uid:d.id})),projects:p.docs.map(d=>d.data()),meta:m.exists?m.data():null}}}catch(e){}
+    const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw new Error('data');return r.json();
+  },
+  summary:d=>{
+    const hq=(d.notes||[]).filter(n=>n.kind==='hq'),uni=(d.notes||[]).filter(n=>n.kind==='unifier');
+    const lt=hq.filter(late),c=k=>hq.filter(n=>n.status===k).length,cm=hq.filter(n=>n.comments>0).length;
+    const sorted=hq.slice().sort((a,b)=>(late(b)-late(a))||(Date.parse(a.due||a.created)-Date.parse(b.due||b.created)));
+    const n=hq.length;
+    let lead=n?countNotes(n):'كل ملاحظات المركز الرئيسي على مشاريعك مغلقة.';
+    if(n)lead=lead+(lt.length?(lt.length===n?(n===1?'، وهي <b>متأخرة</b> عن موعدها.':n===2?'، <b>وكلتاهما متأخرة</b> عن موعدها.':'، <b>كلها متأخرة</b> عن موعدها.'):'، منها <b>'+lt.length+' متأخرة</b>.'):'، ولا شيء متأخر.');
+    return {
+      count:n,lead,attention:n,lateCount:lt.length,
+      headline:n?(countNotes(n)+(lt.length?(lt.length===n&&n===2?' وكلتاهما متأخرة':lt.length===n&&n>2?' وكلها متأخرة':lt.length===n?' ومتأخرة':'، منها '+lt.length+' متأخرة'):'')):'',
+      stats:[[c('pending'),'بانتظار المعالجة'],[c('in_progress'),'قيد المعالجة'],[c('completed'),'بانتظار الإغلاق'],[cm,'فيها تعليقات']],
+      items:sorted.slice(0,4).map(x=>({code:x.code||x.rec,text:x.text,flag:late(x)?lateTxt(days(x.due)):(x.status==='completed'?'بانتظار الإغلاق':'الموعد '+fmtD(x.due||x.created)),hot:late(x),proj:x.project})),
+      chips:(d.projects||[]).map(p=>{const k=hq.filter(x=>x.project===p.code).length;return {label:'<bdi>'+esc(p.code)+'</bdi> · '+(k?'<bdi>'+k+'</bdi> مفتوحة':'لا شيء'),hot:k>0}}).concat(uni.length?[{label:'<bdi>Unifier</bdi> · <bdi>'+uni.length+'</bdi> مفتوحة',hot:false}]:[]),
+      synced:d.meta&&d.meta.syncedAt
+    };
+  }
 }
-function chips(){
-  const a=hq();const C=[['all','الكل',a.length],['pending',ST.pending],['in_progress',ST.in_progress],['completed','بانتظار الإغلاق'],['cm','فيها تعليقات',a.filter(x=>x.comments>0).length]].map(c=>{if(c[2]===undefined)c[2]=a.filter(x=>x.status===c[0]).length;return c});
-  $('#chips').innerHTML=C.map(c=>'<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(S.f===c[0])+'">'+esc(c[1])+'<b>'+c[2]+'</b></button>').join('');
-  const fp=$('#fp');const cur=S.p;
-  fp.innerHTML='<option value="all">كل المشاريع</option>'+S.projects.map(p=>'<option value="'+esc(p.code)+'">'+esc(p.code+' · '+(p.short||''))+'</option>').join('');
-  fp.value=S.projects.some(p=>p.code===cur)?cur:'all';
+];
+
+function card(sec,s){
+  if(!s)return '<section class="card"><div class="ch"><h2>'+esc(sec.title)+'</h2></div><p class="ok">تعذّر تحميل بيانات هذا القسم.</p><div class="go"><span></span><a href="'+esc(sec.href)+'">افتح الصفحة</a></div></section>';
+  return '<section class="card" aria-labelledby="h-'+sec.id+'">'+
+  '<div class="ch"><h2 id="h-'+sec.id+'">'+esc(sec.title)+'</h2><small>'+esc(sec.source)+'</small></div>'+
+  '<div class="lead"><span class="num'+(s.count?'':' zero')+'">'+s.count+'</span><p>'+s.lead+'</p></div>'+
+  '<div class="stat">'+s.stats.map(x=>'<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+'</div>'+
+  (s.items.length?'<ul class="items">'+s.items.map(i=>'<li><span class="code">'+esc(i.code)+'</span><span class="t">'+esc(i.text)+' <bdi class="ok">'+esc(i.proj||'')+'</bdi></span><span class="'+(i.hot?'late':'ok')+'">'+esc(i.flag)+'</span></li>').join('')+'</ul>':'')+
+  (s.chips.length?'<div class="prj">'+s.chips.map(c=>'<span class="'+(c.hot?'hot':'')+'">'+c.label+'</span>').join('')+'</div>':'')+
+  '<div class="go"><span>'+(s.synced?'آخر تحديث: '+esc(fmtT(s.synced)):'')+'</span><a href="'+esc(sec.href)+'">افتح الصفحة</a></div></section>';
 }
-function list(){
-  let a=hq();if(S.f==='cm')a=a.filter(n=>n.comments>0);else if(S.f!=='all')a=a.filter(n=>n.status===S.f);if(S.p!=='all')a=a.filter(n=>n.project===S.p);
-  a.sort((x,y)=>S.sort==='old'?Date.parse(x.created)-Date.parse(y.created):Date.parse(y.created)-Date.parse(x.created));
-  if(!a.length){$('#notes').innerHTML=S.ready.n?'<li class="empty">لا توجد ملاحظات بهذا التصفية.</li>':'';return}
-  $('#notes').innerHTML=a.map(n=>{
-    const [k,u]=age(n.created);const fo=S.follow[n.uid]||{};const p=prj(n.project);const url=safeUrl(n.link||p.url);
-    const ass=(n.assignees||[]).join('، ')+(n.moreAssignees?' وآخرون':'');
-    return '<li class="note st-'+esc(n.status)+(fo.done?' done':'')+'" data-uid="'+esc(n.uid)+'">'+
-    '<div class="age"><b class="num">'+k+'</b><span>'+u+'</span></div><div>'+
-    '<div class="tags">'+(n.code?'<span class="tag code">'+esc(n.code)+'</span>':'')+(CAT[n.cat]?'<span class="tag">'+CAT[n.cat]+'</span>':'')+'<span class="pill p-'+esc(n.status)+'">'+esc(ST[n.status]||n.status)+'</span>'+(SIG[n.sig]?'<span class="tag">'+SIG[n.sig]+'</span>':'')+(typeof n.comments==='number'?(n.comments?'<button type="button" class="tag cm" aria-expanded="'+S.openCm.has(n.uid)+'" aria-controls="cm-'+esc(n.uid)+'">'+countCm(n.comments)+'</button>':'<span class="tag nc">بدون تعليقات</span>'):'')+(n.due?((Date.now()>Date.parse(n.due)&&n.status!=='completed')?'<span class="tag late">متأخرة عن موعد '+esc(fmtD(n.due))+'</span>':'<span class="tag">الموعد '+esc(fmtD(n.due))+'</span>'):'')+'</div>'+
-    '<p class="ttl">'+esc(n.text)+'</p>'+(n.comments&&S.openCm.has(n.uid)?'<ol class="cmts" id="cm-'+esc(n.uid)+'">'+((n.commentsList&&n.commentsList.length)?n.commentsList:(n.lastComment?[n.lastComment]:[])).map(c=>'<li class="cmt"><small><bdi>'+esc(c.by)+'</bdi> · '+esc(fmtD(c.at))+(c.attachments?' · مرفقات: '+esc(c.attachments):'')+'</small>'+esc(c.text)+'</li>').join('')+(((n.commentsList||[]).length||(n.lastComment?1:0))<n.comments?'<li class="cmt"><small>باقي التعليقات في WhiteHelmet.</small></li>':'')+'</ol>':'')+
-    '<p class="meta"><bdi>'+esc(n.project)+'</bdi> · '+esc(p.short||'')+' · السجل <bdi>'+esc(n.rec)+'</bdi> · سُجّلت '+esc(fmtD(n.created))+'</p>'+
-    '<p class="meta">أنشأها <bdi>'+esc(n.creator)+'</bdi>'+(ass?' · المكلفون: <bdi>'+esc(ass)+'</bdi>':'')+'</p>'+
-    '<div class="fu"><label><input type="checkbox" class="fd"'+(fo.done?' checked':'')+(S.ro?' disabled':'')+'> تابعتها'+(fo.done&&fo.at?' ('+esc(fmtD(fo.at))+')':'')+'</label>'+
-    '<input type="text" class="fn" maxlength="500" placeholder="ملاحظتي للمتابعة" aria-label="ملاحظتي للمتابعة" value="'+esc(fo.note||'')+'"'+(S.ro?' disabled':'')+'>'+
-    (url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">افتح في WhiteHelmet</a>':'')+'</div></div></li>'}).join('');
-}
-function side(){
-  const max=Math.max(1,...S.projects.map(p=>p.total||0));
-  $('#projects').innerHTML=S.projects.map(p=>{const open=hq().filter(n=>n.project===p.code).length;const closed=p.closed||0;const tot=p.total||0;const url=safeUrl(p.url);
-    return '<div class="prj"><div class="ph"><b>'+esc(p.code)+'</b><em class="'+(open?'hot':'')+'">'+(open?esc(countNotes(open)):'لا شيء مفتوح')+'</em></div>'+
-    '<div class="pn">'+esc(p.short)+'</div><div class="track"><i class="c" style="width:'+(closed/max*100)+'%"></i><i class="o" style="width:'+(open/max*100)+'%"></i></div>'+
-    '<div class="pf"><span>'+tot+' ملاحظة مسجلة · أُغلق '+(tot?Math.round(closed/tot*100):0)+'%</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">افتح</a>':'')+'</div></div>'}).join('');
-  const un=S.notes.filter(n=>n.kind==='unifier');
-  $('#unifier').innerHTML=un.length?un.map(n=>'<div class="urow"><b>'+esc(n.rec)+'</b> · '+esc(n.type)+' · <bdi>'+esc(n.project)+'</bdi> · '+esc(ST[n.status]||n.status)+' منذ '+esc(fmtD(n.created,true))+' ('+days(n.created)+' يومًا)</div>').join(''):'<p class="hint">لا يوجد.</p>';
-  $('#sync').textContent=S.meta&&S.meta.syncedAt?'آخر سحب من WhiteHelmet: '+fmtT(S.meta.syncedAt)+'.':'';
-}
-function render(){
-  if(document.activeElement&&document.activeElement.classList.contains('fn')){S.pend=true;header();side();return}
-  S.pend=false;header();chips();list();side();
-}
-function state(t){$('#state').textContent=t}
-const timers={};
-function save(uid){lsSet()}
-$('#notes').addEventListener('click',e=>{const b=e.target.closest('button.tag.cm');if(!b)return;const uid=b.closest('.note').dataset.uid;S.openCm.has(uid)?S.openCm.delete(uid):S.openCm.add(uid);list()});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.f=b.dataset.f;chips();list()});
-$('#fp').addEventListener('change',e=>{S.p=e.target.value;list()});
-$('#fs').addEventListener('change',e=>{S.sort=e.target.value;list()});
-$('#notes').addEventListener('change',e=>{if(!e.target.classList.contains('fd'))return;const uid=e.target.closest('.note').dataset.uid;S.follow[uid]=Object.assign({},S.follow[uid],{done:e.target.checked,at:new Date().toISOString()});save(uid);list()});
-$('#notes').addEventListener('input',e=>{if(!e.target.classList.contains('fn'))return;const uid=e.target.closest('.note').dataset.uid;S.follow[uid]=Object.assign({},S.follow[uid],{note:e.target.value,at:(S.follow[uid]||{}).at||new Date().toISOString()});clearTimeout(timers[uid]);timers[uid]=setTimeout(()=>save(uid),900)});
-$('#notes').addEventListener('focusout',e=>{if(e.target.classList.contains('fn'))setTimeout(()=>{if(S.pend&&!(document.activeElement&&document.activeElement.classList.contains('fn')))render()},0)});
-function lsGet(){try{return JSON.parse(localStorage.getItem('pm-follow')||'{}')}catch(e){return {}}}
-function lsSet(){try{localStorage.setItem('pm-follow',JSON.stringify(S.follow))}catch(e){state('تعذّر الحفظ في هذا المتصفح.')}}
+const NEXT='<section class="card new"><h2>أقسام قادمة</h2><p>كل صفحة نضيفها للوحة يظهر ملخصها هنا تلقائيًا. أمثلة:</p><ul><li>مهام اليوم والمتابعات</li><li>الاجتماعات والمواعيد</li><li>تقدّم المشاريع والمستخلصات</li></ul></section>';
+
 async function boot(){
-  S.follow=lsGet();
-  try{const r=await fetch('data.json',{cache:'no-cache'});const j=await r.json();S.notes=j.notes||[];S.projects=(j.projects||[]).sort((a,b)=>a.order-b.order);S.meta=j.meta||null;S.ready={n:1,p:1,m:1};state('')}catch(e){state('تعذّر تحميل البيانات.')}
-  render();
+  $('#today').textContent=fmt(new Date().toISOString(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(new Date());
+  const res=await Promise.all(SECTIONS.map(async s=>{try{return s.summary(await s.load())}catch(e){return null}}));
+  $('#state').textContent='';
+  $('#cards').innerHTML=SECTIONS.map((s,i)=>card(s,res[i])).join('')+NEXT;
+  const ok=res.filter(Boolean),att=ok.reduce((a,s)=>a+(s.attention||0),0),lt=ok.reduce((a,s)=>a+(s.lateCount||0),0);
+  const heads=ok.map(s=>s.headline).filter(Boolean);
+  $('#headline').textContent=heads.length===1?heads[0]:(att?att+' أمور تحتاج متابعتك':'لا شيء يحتاج متابعة الآن');
+  $('#sub').textContent=ok.length?('ملخص '+(SECTIONS.length===1?'القسم الوحيد حاليًا':SECTIONS.length+' أقسام')+'. اضغط على أي بطاقة لتفاصيلها.'):'تعذّر تحميل الملخص.';
+  $('#tally').innerHTML='<div><b class="num'+(att?' hot':'')+'">'+att+'</b><span>تحتاج متابعة</span></div><div><b class="num'+(lt?' hot':'')+'">'+lt+'</b><span>متأخرة</span></div><div><b class="num">'+SECTIONS.length+'</b><span>'+(SECTIONS.length===1?'قسم':'أقسام')+'</span></div>';
 }
-render();boot();
+boot();
 }
 </script>
 </body>
