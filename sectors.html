@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القطاعات والرخص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a network engineer's sector register, exact and calm
+   IDEA the contractor's sector log: every project a ruled sheet, each sector a line with its length, district and permit
+   PICTURE per project, the pipeline drawn as one long bar split into done, in progress and remaining, with the Binaa status tiles under it
+   COLOUR oxford blue band, white panels; network blue for done, amber for in progress, magenta for gaps; night #070f26
+   TYPE Readex Pro 700 for titles and figures + IBM Plex Sans Arabic for text
+   LAYOUT laptop: band with headline and four figures, project switcher, then one sheet per project; phone: stacked, tables become cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1630,#e9edf7);--mut:light-dark(#525c74,#9ea9c6);--line:light-dark(#e2e6ee,#1c2a52);--panel:light-dark(#f4f6fa,#0c1736);--band:light-dark(#0b1f4b,#0e2257);--acc:light-dark(#d10f58,#ff5c93);--accs:light-dark(#fde8f0,#3a0d24);--blue:light-dark(#2b4c9b,#8aa6ec);--done:light-dark(#1f5fbf,#5b8fe6);--prog:light-dark(#e0a100,#f2c14e);--rem:light-dark(#c9d1e2,#2c3c6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--band);color:#fff;padding-block:clamp(24px,3.5vw,44px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
+.crumb{margin:0 0 10px;font-size:15px;color:#c9d3ec}.crumb a{color:#fff;display:inline-block;padding-block:8px}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:0 0 10px;text-wrap:balance}
+.sub{margin:0;color:#c9d3ec;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #34508f}
+.fig{padding:12px 12px 0 0;border-inline-start:1px solid #34508f}
+.fig:first-child{border-inline-start:0;padding-inline-start:0}
+.fig .num{display:block;font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.fig .num.hot{color:#ff6a9c}
+.fig span{font-size:14px;color:#c9d3ec}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 6px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:600;margin-inline-start:8px;display:inline-block;min-width:22px;padding:0 6px;border-radius:10px;background:var(--panel);color:var(--ink)}
+.chip[aria-pressed=true] b{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#state{color:var(--mut)}#state:empty{display:none}
+.prj{border-top:2px solid var(--ink);padding-block:22px 30px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:flex-start}
+.ph h2{font-size:23px;margin:0;line-height:1.3}
+.ph h2 bdi{direction:ltr;margin-inline-end:8px;color:var(--blue)}
+.ph p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.ends{text-align:start;font-size:14px;color:var(--mut)}
+.ends b{display:block;color:var(--ink);font-family:"Readex Pro",sans-serif;font-size:19px;white-space:nowrap}
+.ends .ext{color:var(--acc);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:18px}
+h3{font-size:17px;margin:0 0 10px}
+.pipe{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--panel)}
+.pipe i{display:block;height:100%}
+.pipe .d{background:var(--done)}.pipe .p{background:var(--prog)}.pipe .r{background:var(--rem)}.pipe .c{background:var(--acc)}
+.leg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.leg div{font-size:13px;color:var(--mut)}
+.leg b{display:block;font-family:"Readex Pro",sans-serif;font-size:19px;color:var(--ink);white-space:nowrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
+.big{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.big .num{font-size:44px;font-weight:700;line-height:1}
+.big span{color:var(--mut);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--panel);border-radius:6px;padding:10px 12px}
+.tile b{display:block;font-family:"Readex Pro",sans-serif;font-size:24px;line-height:1.2}
+.tile span{display:block;font-size:14px;font-weight:600}
+.tile small{display:block;font-size:13px;color:var(--mut)}
+.tile.on{background:var(--ink);color:var(--bg)}.tile.on small{color:inherit;opacity:.8}
+.tile.zero{opacity:.55}
+.alerts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px}
+.alerts li{padding:8px 12px;border-inline-start:3px solid var(--acc);background:var(--accs);font-size:15px}
+.alerts li.info{border-color:var(--blue);background:var(--panel)}
+details{margin-top:18px;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:16px;min-height:44px}
+summary small{font-weight:400;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:600;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line);padding:6px 8px}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg{direction:ltr;unicode-bidi:isolate;font-size:13px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.tag.ok{background:var(--panel);color:var(--mut)}
+.tag.bad{background:var(--accs);color:var(--acc);font-weight:600}
+.tag.prog{background:color-mix(in srgb,var(--prog) 25%,transparent);font-weight:600}
+.empty{color:var(--mut);font-size:15px;margin:8px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{padding-block:18px 28px}footer p{margin:0 0 6px;max-width:92ch}
+@media(max-width:900px){.top .wrap,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-inline-start:0;padding-inline-start:0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.leg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:start}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> <span aria-hidden="true">‹</span> القطاعات والرخص</nav>
+      <h1 id="headline">القطاعات والرخص</h1>
+      <p class="sub" id="sub">من بوابة الخرائط الجغرافية ومطابقتها مع منصة البنية التحتية (بنية).</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar" id="chips"></div>
+  <p id="state">جارٍ تحميل البيانات…</p>
+  <div id="projects"></div>
+</main>
+<footer><div class="wrap"><p id="sync"></p>
+<p>حالات القطاعات كما تظهر في منصة البنية التحتية عبر بوابة الخرائط: «نشط» قطاع مفتوح برخصة سارية، «منسق» تم تنسيقه ولم يُفعّل، «بانتظار المعالجة» طلب قيد الإجراء، «مغلق أوليًا» أُغلق بعد التنفيذ. أرقام «جاري التنفيذ» وأرقام الفسوح من خطوط الخريطة نفسها، وحسب آخر تحليل للخريطة في البوابة.</p>
+<p>هذه لقطة ثابتة؛ لتحديثها اطلب من Claude: «حدّث القطاعات والرخص».</p></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tz='Asia/Riyadh';
+const fmt=(iso,o)=>{const d=new Date(iso);return isNaN(d)?'':new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',Object.assign({timeZone:tz},o)).format(d)};
+const fD=iso=>fmt(iso,{day:'numeric',month:'long',year:'numeric'});
+const km=m=>(m/1000).toLocaleString('en-US',{maximumFractionDigits:2});
+const days=iso=>Math.floor((Date.now()-Date.parse(iso))/864e5);
+function cnt(n,one,two,few,many){if(n===0)return 'لا '+one;if(n===1)return one+' واحد';if(n===2)return two;return n+' '+(n<=10?few:many)}
+const qat=n=>cnt(n,'قطاع','قطاعان','قطاعات','قطاعًا');
+const segS=s=>{const p=String(s).split('-');return p.slice(-2).join('-')};
+const STAT=[['نشط','نشط'],['منسق','منسق'],['بانتظار المعالجة','بانتظار المعالجة'],['مغلق اوليًا','مغلق أوليًا'],['ملغى تلقائيًا','ملغى تلقائيًا'],['ملغي','ملغي']];
+let D=null,sel='all';
+
+async function load(){
+  try{const db=window.claude&&await window.claude.use('db');if(db){const s=await db.doc('sectors/all').get();if(s.exists)return s.data()}}catch(e){}
+  const r=await fetch('sectors.json',{cache:'no-cache'});if(!r.ok)throw new Error('data');return r.json();
+}
+function derive(p){
+  const ip=new Set((p.inprog||[]).map(x=>x.seg));const act=new Set((p.active||[]).map(x=>x.seg));
+  const activeMissing=(p.active||[]).filter(a=>!a.onMap);
+  const activeNotProg=(p.active||[]).filter(a=>a.onMap&&!ip.has(a.seg));
+  const progNotActive=(p.inprog||[]).filter(x=>!act.has(x.seg));
+  return {ip,act,activeMissing,activeNotProg,progNotActive};
+}
+function alerts(p,x){
+  const a=[],m=p.map,c=p.infra.counts;
+  if(x.activeMissing.length)a.push(['bad',qat(x.activeMissing.length)+' نشط في بنية وغير مرسوم على الخريطة ('+km(x.activeMissing.reduce((s,r)=>s+r.m,0))+' كم).']);
+  if(m.inprogNoPermit)a.push(['bad',qat(m.inprogNoPermit)+' جارٍ على الخريطة بدون فسح.']);
+  if(x.progNotActive.length&&p.active.length)a.push(['bad',qat(x.progNotActive.length)+' جارٍ على الخريطة لكنه غير نشط في بنية.']);
+  if(x.activeNotProg.length)a.push(['info',qat(x.activeNotProg.length)+' نشط في بنية ومرسوم على الخريطة لكنه ليس جاريًا، راجع إن كان نُفّذ ويحتاج إغلاق الرخصة.']);
+  if(!p.active.length&&m.remaining.km>1)a.push(['bad','المتبقي '+m.remaining.km.toLocaleString('en-US')+' كم ولا توجد رخصة نشطة'+((c['منسق']||{}).n?'، وفيه '+qat(c['منسق'].n)+' منسق':'')+'.']);
+  if(m.missingCount)a.push(['info',qat(m.missingCount)+' معتمد في بنية غير مرسوم على الخريطة ('+m.missingKm+' كم).']);
+  if(m.redNoSeg)a.push(['info',m.redNoSeg+' خط متبقٍ بدون Segment ID ('+m.redNoSegKm+' كم).']);
+  if(p.analysisDate&&days(p.analysisDate)>7)a.push(['info','آخر تحليل للخريطة في البوابة قبل '+days(p.analysisDate)+' يومًا ('+fD(p.analysisDate)+').']);
+  return a;
+}
+function project(p){
+  const x=derive(p),m=p.map,c=p.infra.counts,tot=m.done.km+m.inprog.km+m.remaining.km+m.cancelled.km||1,w=v=>(v/tot*100).toFixed(2);
+  const al=alerts(p,x);
+  return '<article class="prj" id="'+esc(p.code)+'">'+
+  '<div class="ph"><div><h2><bdi>'+esc(p.code)+'</bdi>'+esc(p.short)+'</h2><p>'+esc(p.type)+' · '+esc(p.contractor)+' · PO '+esc(p.po)+'</p></div>'+
+  '<div class="ends">النهاية المعدّلة<b>'+esc(fD(p.endRev))+'</b>'+(p.extMonths?'<span class="ext">+'+esc(p.extMonths)+' شهر</span> عن '+esc(fD(p.endOrig)):'')+'</div></div>'+
+  '<div class="grid"><div>'+
+   '<h3>تنفيذ الشبكة على الخريطة</h3><div class="big"><span class="num">'+esc(p.progress.pct)+'%</span><span>منفذ '+esc(p.progress.doneKm)+' من '+esc(p.progress.totalKm)+' كم</span></div>'+
+   '<div class="pipe" role="img" aria-label="منفذ '+m.done.km+' كم، جاري '+m.inprog.km+' كم، متبقي '+m.remaining.km+' كم"><i class="d" style="width:'+w(m.done.km)+'%"></i><i class="p" style="width:'+w(m.inprog.km)+'%"></i><i class="r" style="width:'+w(m.remaining.km)+'%"></i><i class="c" style="width:'+w(m.cancelled.km)+'%"></i></div>'+
+   '<div class="leg"><div><i style="background:var(--done)"></i>منفذ<b>'+m.done.km+' كم</b></div><div><i style="background:var(--prog)"></i>جاري<b>'+m.inprog.km+' كم</b>'+qat(m.inprog.segments)+'</div><div><i style="background:var(--rem)"></i>متبقي<b>'+m.remaining.km+' كم</b></div><div><i style="background:var(--acc)"></i>ملغى<b>'+m.cancelled.km+' كم</b></div></div>'+
+   (al.length?'<ul class="alerts">'+al.map(a=>'<li class="'+(a[0]==='info'?'info':'')+'">'+esc(a[1])+'</li>').join('')+'</ul>':'')+
+  '</div><div>'+
+   '<h3>القطاعات في منصة البنية التحتية <small style="font-weight:400;color:var(--mut)">'+p.infra.total+' قطاعًا، '+p.infra.km+' كم</small></h3>'+
+   '<div class="tiles">'+STAT.map(([k,l])=>{const v=c[k]||{n:0,m:0,onMap:0,missing:0};return '<div class="tile'+(k==='نشط'&&v.n?' on':'')+(v.n?'':' zero')+'"><b>'+v.n+'</b><span>'+l+'</span><small>'+km(v.m)+' كم'+(v.missing?' · '+v.missing+' غير مرسوم':'')+'</small></div>'}).join('')+'</div>'+
+   '<p class="empty">رخص الحفر (الفسوح) المسجلة على خطوط الخريطة: <b>'+m.mapPermits+'</b>، منها '+m.inprog.permits+' على قطاعات جارية.</p>'+
+  '</div></div>'+
+  '<details'+(p.active.length&&p.active.length<=20?' open':'')+'><summary>القطاعات المفتوحة (نشط في بنية) <small>'+(p.active.length?qat(p.active.length)+'، '+km(p.active.reduce((s,r)=>s+r.m,0))+' كم':'لا يوجد')+'</small></summary>'+
+   (p.active.length?'<div class="scroll"><table class="stack"><thead><tr><th>القطاع</th><th>الحي</th><th>الطول</th><th>على الخريطة</th><th>رمز طلب التصريح</th></tr></thead><tbody>'+
+   p.active.slice().sort((a,b)=>(a.onMap-b.onMap)||(b.m-a.m)).map(a=>'<tr><td data-l="القطاع"><span class="seg" title="'+esc(a.seg)+'">'+esc(segS(a.seg))+'</span></td><td data-l="الحي">'+esc(a.area)+'</td><td data-l="الطول" class="n">'+a.m+' م</td><td data-l="على الخريطة">'+(!a.onMap?'<span class="tag bad">غير مرسوم</span>':x.ip.has(a.seg)?'<span class="tag prog">جارٍ</span>':'<span class="tag ok">مرسوم</span>')+'</td><td data-l="رمز الطلب"><span class="seg">'+esc(a.code)+'</span></td></tr>').join('')+'</tbody></table></div>':'<p class="empty">لا توجد قطاعات نشطة لهذا المشروع في بنية.</p>')+
+  '</details>'+
+  '<details'+(p.inprog.length?' open':'')+'><summary>جاري التنفيذ على الخريطة <small>'+(p.inprog.length?qat(p.inprog.length)+'، '+km(p.inprog.reduce((s,r)=>s+r.m,0))+' كم':'لا يوجد')+'</small></summary>'+
+   (p.inprog.length?'<div class="scroll"><table class="stack"><thead><tr><th>القطاع</th><th>رقم الفسح</th><th>الطول</th><th>الشارع</th><th>في بنية</th></tr></thead><tbody>'+
+   p.inprog.map(r=>'<tr><td data-l="القطاع"><span class="seg" title="'+esc(r.seg)+'">'+esc(segS(r.seg))+'</span></td><td data-l="رقم الفسح"><span class="seg">'+esc(r.permits.join('، ')||'—')+'</span></td><td data-l="الطول" class="n">'+r.m+' م</td><td data-l="الشارع">'+esc(r.streets.join('، ')||'—')+'</td><td data-l="في بنية">'+(x.act.has(r.seg)?'<span class="tag ok">نشط</span>':'<span class="tag'+(p.active.length?' bad':' ok')+'">غير نشط</span>')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">لا توجد خطوط جارية التنفيذ على الخريطة.</p>')+
+  '</details></article>';
+}
+function render(){
+  const P=D.projects.slice().sort((a,b)=>a.order-b.order);
+  const all=P.reduce((s,p)=>{const x=derive(p);s.active+=p.active.length;s.miss+=x.activeMissing.length;s.prog+=p.inprog.length;s.gap+=p.map.missingCount;return s},{active:0,miss:0,prog:0,gap:0});
+  const withAct=P.filter(p=>p.active.length);
+  $('#headline').textContent=all.active?(qat(all.active)+' مفتوحًا في بنية'+(all.miss?'، منها '+all.miss+' غير مرسومة على الخريطة':'')):'لا توجد قطاعات مفتوحة في بنية';
+  $('#sub').textContent=(withAct.length?'القطاعات النشطة في '+withAct.map(p=>p.code).join(' و')+'. ':'')+'جاري التنفيذ على الخرائط: '+qat(all.prog)+' في '+P.filter(p=>p.inprog.length).length+' مشاريع.';
+  $('#figs').innerHTML=[[all.active,'قطاع نشط في بنية',0],[all.miss,'نشط وغير مرسوم',all.miss],[all.prog,'جارٍ على الخريطة',0],[all.gap,'معتمد وغير مرسوم',all.gap]].map(f=>'<div class="fig"><b class="num'+(f[2]?' hot':'')+'">'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
+  $('#chips').innerHTML=[['all','كل المشاريع',all.active]].concat(P.map(p=>[p.code,p.code,p.active.length])).map(c=>'<button class="chip" data-p="'+esc(c[0])+'" aria-pressed="'+(sel===c[0])+'"><bdi>'+esc(c[1])+'</bdi><b>'+c[2]+'</b></button>').join('');
+  $('#projects').innerHTML=P.filter(p=>sel==='all'||p.code===sel).map(project).join('');
+  $('#sync').textContent=D.meta&&D.meta.syncedAt?'آخر سحب من بوابة الخرائط: '+fmt(D.meta.syncedAt,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'.':'';
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel=b.dataset.p;render()});
+load().then(d=>{D=d;$('#state').textContent='';render()}).catch(()=>{$('#state').textContent='تعذّر تحميل بيانات القطاعات.'});
+}
+</script>
+</body>
+</html>

@@ -124,7 +124,30 @@ const SECTIONS=[
       stats:[[c('pending'),'بانتظار المعالجة'],[c('in_progress'),'قيد المعالجة'],[c('completed'),'بانتظار الإغلاق'],[cm,'فيها تعليقات']],
       items:sorted.slice(0,4).map(x=>({code:x.code||x.rec,text:x.text,flag:late(x)?lateTxt(days(x.due)):(x.status==='completed'?'بانتظار الإغلاق':'الموعد '+fmtD(x.due||x.created)),hot:late(x),proj:x.project})),
       chips:(d.projects||[]).map(p=>{const k=hq.filter(x=>x.project===p.code).length;return {label:'<bdi>'+esc(p.code)+'</bdi> · '+(k?'<bdi>'+k+'</bdi> مفتوحة':'لا شيء'),hot:k>0}}).concat(uni.length?[{label:'<bdi>Unifier</bdi> · <bdi>'+uni.length+'</bdi> مفتوحة',hot:false}]:[]),
-      synced:d.meta&&d.meta.syncedAt
+      synced:d.meta&&d.meta.syncedAt,
+      tally:[[n,'ملاحظة مفتوحة',n>0],[lt.length,'متأخرة',lt.length>0]]
+    };
+  }
+},
+{
+  id:'sectors',title:'القطاعات والرخص',source:'بوابة الخرائط · بنية',href:'sectors.html',
+  load:async()=>{
+    try{const db=window.claude&&await window.claude.use('db');if(db){const s=await db.doc('sectors/all').get();if(s.exists)return s.data()}}catch(e){}
+    const r=await fetch('sectors.json',{cache:'no-cache'});if(!r.ok)throw new Error('data');return r.json();
+  },
+  summary:d=>{
+    const P=(d.projects||[]).slice().sort((a,b)=>a.order-b.order);
+    const qat=n=>n===0?'لا قطاعات':n===1?'قطاع واحد':n===2?'قطاعان':n+(n<=10?' قطاعات':' قطاعًا');
+    let act=0,miss=0,prog=0,coord=0;
+    P.forEach(p=>{const ip=new Set((p.inprog||[]).map(x=>x.seg));act+=(p.active||[]).length;miss+=(p.active||[]).filter(a=>!a.onMap).length;prog+=(p.inprog||[]).length;coord+=((p.infra.counts||{})['منسق']||{}).n||0});
+    const lead=act?(qat(act)+' مفتوحًا في بنية'+(miss?'، منها <b>'+miss+' غير مرسومة</b> على الخريطة.':'، كلها مرسومة على الخريطة.')):'لا توجد قطاعات مفتوحة في بنية.';
+    return {count:act,lead,attention:miss,lateCount:0,
+      headline:act?(qat(act)+' مفتوحًا في بنية'+(miss?'، منها '+miss+' غير مرسومة':'')):'',
+      stats:[[act,'نشط في بنية'],[miss,'نشط وغير مرسوم'],[prog,'جارٍ على الخريطة'],[coord,'منسق']],
+      items:P.map(p=>{const a=(p.active||[]).length,mi=(p.active||[]).filter(x=>!x.onMap).length;return {code:p.code,text:p.short+' · منفذ '+p.progress.pct+'%',flag:a?(a+' نشط'+(mi?' · '+mi+' غير مرسوم':'')):((p.inprog||[]).length?(p.inprog.length+' جارٍ على الخريطة'):'لا قطاع نشط'),hot:mi>0}}),
+      chips:P.map(p=>({label:'<bdi>'+esc(p.code)+'</bdi> · تنتهي '+esc(fmt(p.endRev,{month:'short',year:'numeric'})),hot:false})),
+      synced:d.meta&&d.meta.syncedAt,
+      tally:[[act,'قطاع مفتوح',false]]
     };
   }
 }
@@ -140,18 +163,18 @@ function card(sec,s){
   (s.chips.length?'<div class="prj">'+s.chips.map(c=>'<span class="'+(c.hot?'hot':'')+'">'+c.label+'</span>').join('')+'</div>':'')+
   '<div class="go"><span>'+(s.synced?'آخر تحديث: '+esc(fmtT(s.synced)):'')+'</span><a href="'+esc(sec.href)+'">افتح الصفحة</a></div></section>';
 }
-const NEXT='<section class="card new"><h2>أقسام قادمة</h2><p>كل صفحة نضيفها للوحة يظهر ملخصها هنا تلقائيًا. أمثلة:</p><ul><li>مهام اليوم والمتابعات</li><li>الاجتماعات والمواعيد</li><li>تقدّم المشاريع والمستخلصات</li></ul></section>';
+const NEXT='<section class="card new"><h2>أقسام قادمة</h2><p>كل صفحة نضيفها للوحة يظهر ملخصها هنا تلقائيًا. أمثلة:</p><ul><li>مهام اليوم والمتابعات</li><li>الاجتماعات والمواعيد</li><li>المستخلصات والدفعات</li></ul></section>';
 
 async function boot(){
   $('#today').textContent=fmt(new Date().toISOString(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(new Date());
   const res=await Promise.all(SECTIONS.map(async s=>{try{return s.summary(await s.load())}catch(e){return null}}));
   $('#state').textContent='';
   $('#cards').innerHTML=SECTIONS.map((s,i)=>card(s,res[i])).join('')+NEXT;
-  const ok=res.filter(Boolean),att=ok.reduce((a,s)=>a+(s.attention||0),0),lt=ok.reduce((a,s)=>a+(s.lateCount||0),0);
+  const ok=res.filter(Boolean);
   const heads=ok.map(s=>s.headline).filter(Boolean);
-  $('#headline').textContent=heads.length===1?heads[0]:(att?att+' أمور تحتاج متابعتك':'لا شيء يحتاج متابعة الآن');
-  $('#sub').textContent=ok.length?('ملخص '+(SECTIONS.length===1?'القسم الوحيد حاليًا':SECTIONS.length+' أقسام')+'. اضغط على أي بطاقة لتفاصيلها.'):'تعذّر تحميل الملخص.';
-  $('#tally').innerHTML='<div><b class="num'+(att?' hot':'')+'">'+att+'</b><span>تحتاج متابعة</span></div><div><b class="num'+(lt?' hot':'')+'">'+lt+'</b><span>متأخرة</span></div><div><b class="num">'+SECTIONS.length+'</b><span>'+(SECTIONS.length===1?'قسم':'أقسام')+'</span></div>';
+  $('#headline').textContent=heads[0]||'لا شيء يحتاج متابعة الآن';
+  $('#sub').textContent=ok.length?((heads.length>1?heads.slice(1).join('. ')+'. ':'')+'ملخص '+(SECTIONS.length===2?'قسمين':SECTIONS.length+' أقسام')+'، اضغط على أي بطاقة لتفاصيلها.'):'تعذّر تحميل الملخص.';
+  $('#tally').innerHTML=ok.flatMap(s=>s.tally||[]).map(t=>'<div><b class="num'+(t[2]?' hot':'')+'">'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div>').join('');
 }
 boot();
 }
