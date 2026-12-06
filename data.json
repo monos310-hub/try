@@ -1,13 +1,13 @@
 {
  "meta": {
-  "syncedAt": "2026-12-05T16:58:00+03:00"
+  "syncedAt": "2026-12-06T12:05:00+03:00"
  },
  "projects": [
   {
    "code": "P1747",
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
-   "total": 72,
+   "total": 74,
    "closed": 71,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
@@ -37,6 +37,51 @@
   }
  ],
  "notes": [
+  {
+   "uid": "WH-2SZb",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000089",
+   "code": "QUA-005",
+   "cat": "QU",
+   "text": "عدم دهان أطراف الأسفلت القائم وأسطح الطبقات بالمادة اللاصقة (RC-70 / RC-2) قبل الفرد",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-06T11:58:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Kareem mohamed elsayed",
+    "Alaaelden Mohamed Shehata",
+    "Shaker Al-Haqbani",
+    "Ahmed Mohamed Amin"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-07T11:58:00+03:00"
+  },
+  {
+   "uid": "WH-CkJo",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000088",
+   "code": "QUA-005",
+   "cat": "QU",
+   "text": "عدم دهان أطراف الأسفلت القائم وأسطح الطبقات بالمادة اللاصقة (RC-70 / RC-2) قبل الفرد",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-06T11:55:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Mohammed A. Aljohani",
+    "Kareem mohamed elsayed",
+    "Ahmed Mohamed Amin",
+    "Alaaelden Mohamed Shehata"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-07T11:55:00+03:00"
+  },
   {
    "uid": "WH-aSL5",
    "kind": "hq",
