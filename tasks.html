@@ -63,6 +63,9 @@ ol.tasks{list-style:none;margin:0;padding:0}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:24px;display:flex;gap:14px;align-items:center;font-size:15px;box-shadow:0 6px 20px rgb(0 0 0/.25)}
 .toast button{font:inherit;font-weight:600;background:transparent;border:0;color:inherit;text-decoration:underline;cursor:pointer;min-height:36px}
 .toast[hidden]{display:none}
+.sync{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:16px;padding:10px 14px;border-radius:8px;background:var(--panel);font-size:15px}
+.sync[hidden]{display:none}
+.sync-btn{font:inherit;font-size:15px;font-weight:600;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-top:28px}
 footer .wrap{padding-block:18px 28px}footer p{margin:0 0 8px;max-width:90ch}
 details.bk summary{cursor:pointer;min-height:40px;padding-block:8px}
@@ -84,6 +87,7 @@ details.bk .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   </div>
 </header>
 <main class="wrap">
+  <div class="sync" id="sync" hidden></div>
   <form class="add" id="add" autocomplete="off">
     <div class="txt"><label for="t-text">المهمة</label><input id="t-text" type="text" maxlength="300" required placeholder="مثال: مراجعة قص الأسفلت مع المقاول في المصيف"></div>
     <div><label for="t-proj">المشروع</label><select id="t-proj"></select></div>
@@ -104,6 +108,8 @@ details.bk .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
     <div class="row"><button class="btn ghost" type="button" id="bk-copy">نسخ المهام</button><button class="btn ghost" type="button" id="bk-load">استرجاع من النص</button></div>
   </details>
 </div></footer>
+<script src="firebase-config.js"></script>
+<script src="sync.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -183,8 +189,23 @@ $('#bk-load').addEventListener('click',()=>{let a;try{a=JSON.parse($('#bk-text')
 async function boot(){
   let db=null;try{db=window.claude&&await window.claude.use('db')}catch(e){}
   if(db){S.store=makeDb(db);$('#where').textContent='المهام محفوظة في لوحة Claude وتظهر في كل أجهزتك.';S.store.sub();return}
-  S.store=local;S.tasks=local.load();$('#state').textContent='';$('#backup').hidden=false;
-  $('#where').textContent='المهام محفوظة في هذا المتصفح فقط. لنقلها لجهاز ثاني استخدم النسخة الاحتياطية تحت.';render();
+  const goLocal=()=>{S.store=local;S.tasks=local.load();$('#state').textContent='';$('#backup').hidden=false;
+    $('#where').textContent=window.PMSync&&PMSync.ready()?'المهام محفوظة في هذا المتصفح حتى تسجّل دخولك بحساب Google فوق.':'المهام محفوظة في هذا المتصفح فقط. لنقلها لجهاز ثاني استخدم النسخة الاحتياطية تحت.';render()};
+  goLocal();
+  if(!(window.PMSync&&PMSync.ready()))return;
+  PMSync.mountBar($('#sync'),'مهامك');
+  PMSync.onUser(u=>{
+    if(S.unsub){S.unsub();S.unsub=null}
+    if(!u){goLocal();return}
+    const c=PMSync.col('tasks');let first=true;
+    S.store={kind:'cloud',async put(t){const {id,...b}=t;await c.doc(id).set(b)},async del(id){await c.doc(id).delete()}};
+    $('#backup').hidden=true;$('#where').textContent='المهام محفوظة في حسابك وتظهر في كل أجهزتك.';$('#state').textContent='جارٍ تحميل المهام…';
+    S.unsub=c.onSnapshot(s=>{
+      S.tasks=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));$('#state').textContent='';
+      if(first){first=false;const k='pm-tasks-migrated-'+u.uid;let done=false;try{done=!!localStorage.getItem(k)}catch(e){}
+        if(!done){const have=new Set(S.tasks.map(t=>t.id));const mine=local.load().filter(t=>t&&t.id&&!have.has(t.id));mine.forEach(t=>{S.tasks.push(t);S.store.put(t)});try{localStorage.setItem(k,'1')}catch(e){}if(mine.length)toast('نُقلت '+cnt(mine.length)+' من هذا المتصفح إلى حسابك.')}}
+      render()},e=>{$('#state').textContent='تعذّر تحميل المهام من حسابك ('+((e&&e.code)||'خطأ')+').'});
+  });
 }
 render();boot();
 }

@@ -87,6 +87,8 @@ main.wrap{padding-block:28px 44px}
   <p id="state">جارٍ تحميل الملخص…</p>
   <div class="cards" id="cards"></div>
 </main>
+<script src="firebase-config.js"></script>
+<script src="sync.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -133,6 +135,7 @@ const SECTIONS=[
   id:'tasks',title:'المهام والمتابعات',source:'مهامك',href:'tasks.html',
   load:async()=>{
     try{const db=window.claude&&await window.claude.use('db');if(db){const s=await db.collection('tasks').get();return {tasks:s.docs.map(d=>Object.assign({},d.data(),{id:d.id}))}}}catch(e){}
+    if(window.PMSync&&PMSync.ready()){const u=await PMSync.currentUser();if(u){const s=await PMSync.col('tasks').get();return {tasks:s.docs.map(d=>Object.assign({},d.data(),{id:d.id}))}}}
     let t=[];try{t=JSON.parse(localStorage.getItem('pm-tasks-v1')||'[]')}catch(e){}return {tasks:t};
   },
   summary:d=>{

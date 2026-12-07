@@ -76,6 +76,10 @@ button.tag.cm[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:3p
 .cmt{margin:0 0 6px;padding:8px 12px;border-inline-start:3px solid var(--ink);background:var(--panel);font-size:15px}
 .cmt small{display:block;color:var(--mut);font-size:13px}
 .empty{padding:32px 0;color:var(--mut)}
+.sync{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:16px;padding:10px 14px;border-radius:8px;background:var(--panel);font-size:15px}
+.sync[hidden]{display:none}
+.sync-btn{font:inherit;font-size:15px;font-weight:600;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+
 aside h2{font-size:20px;margin:0 0 4px}
 aside .hint{margin:0 0 14px;font-size:14px;color:var(--mut)}
 .prj{padding:12px 0;border-top:1px solid var(--line)}
@@ -111,6 +115,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 </header>
 <main class="wrap">
   <section aria-label="الملاحظات المفتوحة">
+    <div class="sync" id="sync" hidden></div>
     <div class="bar" id="chips"></div>
     <div class="bar">
       <select id="fp" aria-label="المشروع"><option value="all">كل المشاريع</option></select>
@@ -131,7 +136,9 @@ footer p{margin:0 0 6px;max-width:90ch}
     </div>
   </aside>
 </main>
-<footer><div class="wrap"><p id="sync"></p><p>تشمل اللوحة ملاحظات نوع Issue (سجلات SOI من المركز الرئيسي) غير المغلقة: بانتظار المعالجة، وقيد المعالجة، والمكتملة التي تنتظر الإغلاق. طلبات الفحص WIR وMIR غير مشمولة. هذه لقطة ثابتة؛ لتحديثها اطلب من Claude: «حدّث ملاحظات WhiteHelmet». ملاحظات المتابعة تُحفظ في هذا المتصفح فقط.</p></div></footer>
+<footer><div class="wrap"><p id="sync"></p><p>تشمل اللوحة ملاحظات نوع Issue (سجلات SOI من المركز الرئيسي) غير المغلقة: بانتظار المعالجة، وقيد المعالجة، والمكتملة التي تنتظر الإغلاق. طلبات الفحص WIR وMIR غير مشمولة. هذه لقطة ثابتة؛ لتحديثها اطلب من Claude: «حدّث ملاحظات WhiteHelmet». ملاحظات المتابعة تُحفظ في هذا المتصفح، أو في حسابك إذا سجّلت دخولك.</p></div></footer>
+<script src="firebase-config.js"></script>
+<script src="sync.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -207,7 +214,7 @@ function render(){
 }
 function state(t){$('#state').textContent=t}
 const timers={};
-function save(uid){lsSet()}
+function save(uid){if(S.cloud&&S.follow[uid]){S.cloud.doc(uid).set(S.follow[uid]).catch(()=>state('تعذّر حفظ المتابعة في حسابك.'))}else lsSet()}
 $('#notes').addEventListener('click',e=>{const b=e.target.closest('button.tag.cm');if(!b)return;const uid=b.closest('.note').dataset.uid;S.openCm.has(uid)?S.openCm.delete(uid):S.openCm.add(uid);list()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.f=b.dataset.f;chips();list()});
 $('#fp').addEventListener('change',e=>{S.p=e.target.value;list()});
@@ -221,6 +228,18 @@ async function boot(){
   S.follow=lsGet();
   try{const r=await fetch('data.json',{cache:'no-cache'});const j=await r.json();S.notes=j.notes||[];S.projects=(j.projects||[]).sort((a,b)=>a.order-b.order);S.meta=j.meta||null;S.ready={n:1,p:1,m:1};state('')}catch(e){state('تعذّر تحميل البيانات.')}
   render();
+  if(!(window.PMSync&&PMSync.ready()))return;
+  PMSync.mountBar(document.querySelector('#sync'),'متابعاتك');
+  PMSync.onUser(u=>{
+    if(S.unsubF){S.unsubF();S.unsubF=null}
+    if(!u){S.cloud=null;S.follow=lsGet();render();return}
+    const c=PMSync.col('follow');S.cloud=c;let first=true;
+    S.unsubF=c.onSnapshot(s=>{const f={};s.docs.forEach(d=>f[d.id]=d.data());
+      if(first){first=false;const k='pm-follow-migrated-'+u.uid;let done=false;try{done=!!localStorage.getItem(k)}catch(e){}
+        if(!done){const lf=lsGet();Object.keys(lf).forEach(id=>{if(!f[id]){f[id]=lf[id];c.doc(id).set(lf[id]).catch(()=>{})}});try{localStorage.setItem(k,'1')}catch(e){}}}
+      const ae=document.activeElement;const typing=ae&&ae.classList&&ae.classList.contains('fn')?ae.closest('.note').dataset.uid:null;if(typing&&S.follow[typing])f[typing]=S.follow[typing];
+      S.follow=f;render()},()=>state('تعذّر تحميل متابعاتك من حسابك.'));
+  });
 }
 render();boot();
 }
