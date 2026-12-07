@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المهام والمتابعات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the project manager's follow-up book, quick to write in, quick to tick off
+   IDEA a site diary's action list: one ruled line per task, the project stamped beside it, ticked when done
+   PICTURE the task list itself, with the entry line at its head and due dates hung large in the margin
+   COLOUR oxford blue band, white page, magenta for overdue, network green for done; night #070f26
+   TYPE Readex Pro 700 for titles and figures + IBM Plex Sans Arabic for text
+   LAYOUT laptop: band with headline and figures, entry form across the top, then filters and the list; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1630,#e9edf7);--mut:light-dark(#525c74,#9ea9c6);--line:light-dark(#e2e6ee,#1c2a52);--panel:light-dark(#f4f6fa,#0c1736);--band:light-dark(#0b1f4b,#0e2257);--acc:light-dark(#d10f58,#ff5c93);--accs:light-dark(#fde8f0,#3a0d24);--blue:light-dark(#2b4c9b,#8aa6ec);--ok:light-dark(#097138,#4cc38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--band);color:#fff;padding-block:clamp(24px,3.5vw,40px)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}
+.crumb{margin:0 0 10px;font-size:15px;color:#c9d3ec}.crumb a{color:#fff;display:inline-block;padding-block:8px}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:0;text-wrap:balance}
+.sub{margin:8px 0 0;color:#c9d3ec}
+.figs{display:flex;border-top:1px solid #34508f}
+.fig{padding:10px 18px 0 0;border-inline-start:1px solid #34508f;min-width:96px}
+.fig:first-child{border-inline-start:0;padding-inline-start:0}
+.fig .num{display:block;font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.fig .num.hot{color:#ff6a9c}
+.fig span{font-size:14px;color:#c9d3ec}
+form.add{display:grid;grid-template-columns:minmax(0,1fr) 230px 170px auto;gap:10px;align-items:end;padding:22px 0 18px;border-bottom:2px solid var(--ink)}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.btn{font:inherit;font-size:16px;font-weight:600;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:16px 8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:4px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:600;margin-inline-start:8px;display:inline-block;min-width:22px;padding:0 6px;border-radius:10px;background:var(--panel);color:var(--ink)}
+.sep{width:1px;height:28px;background:var(--line);margin-inline:4px}
+#state{color:var(--mut);margin:8px 0}#state:empty{display:none}
+ol.tasks{list-style:none;margin:0;padding:0}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.task input[type=checkbox]{width:26px;height:26px;min-height:0;margin:6px 9px;accent-color:var(--ok);cursor:pointer}
+.tx{font-size:17px;font-weight:500;margin:0 0 4px;overflow-wrap:anywhere}
+.task.done .tx{text-decoration:line-through;color:var(--mut);font-weight:400}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mut)}
+.pj{padding:1px 9px;border-radius:5px;background:var(--panel);color:var(--ink);font-weight:500}
+.late{color:var(--acc);font-weight:600}
+.today{color:var(--blue);font-weight:600}
+.okd{color:var(--ok);font-weight:600}
+.acts{display:flex;gap:4px}
+.ic{font:inherit;font-size:14px;min-height:40px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer}
+.ic:hover{border-color:var(--line);color:var(--ink)}
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 200px 160px auto auto;gap:8px;margin-top:6px}
+.empty{padding:34px 0;color:var(--mut);text-align:center}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:24px;display:flex;gap:14px;align-items:center;font-size:15px;box-shadow:0 6px 20px rgb(0 0 0/.25)}
+.toast button{font:inherit;font-weight:600;background:transparent;border:0;color:inherit;text-decoration:underline;cursor:pointer;min-height:36px}
+.toast[hidden]{display:none}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-top:28px}
+footer .wrap{padding-block:18px 28px}footer p{margin:0 0 8px;max-width:90ch}
+details.bk summary{cursor:pointer;min-height:40px;padding-block:8px}
+details.bk textarea{min-height:110px;font-size:14px;direction:ltr}
+details.bk .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media(max-width:820px){form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add .txt{grid-column:1/-1}form.add .btn{grid-column:1/-1}.edit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.edit input[type=text]{grid-column:1/-1}}
+@media(max-width:520px){.task{grid-template-columns:40px minmax(0,1fr)}.acts{grid-column:2}.sep{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> <span aria-hidden="true">‹</span> المهام والمتابعات</nav>
+      <h1 id="headline">المهام والمتابعات</h1>
+      <p class="sub" id="sub">سجّل ما يحتاج متابعة، وحدد مشروعه، وأشّر عليه إذا نُفّذ.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+<main class="wrap">
+  <form class="add" id="add" autocomplete="off">
+    <div class="txt"><label for="t-text">المهمة</label><input id="t-text" type="text" maxlength="300" required placeholder="مثال: مراجعة قص الأسفلت مع المقاول في المصيف"></div>
+    <div><label for="t-proj">المشروع</label><select id="t-proj"></select></div>
+    <div><label for="t-due">موعد المتابعة (اختياري)</label><input id="t-due" type="date"></div>
+    <button class="btn" type="submit">إضافة المهمة</button>
+  </form>
+  <div class="bar" id="fstat"></div>
+  <div class="bar" id="fproj" style="padding-top:0"></div>
+  <p id="state">جارٍ تحميل المهام…</p>
+  <ol class="tasks" id="list"></ol>
+</main>
+<div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="undo">تراجع</button></div>
+<footer><div class="wrap">
+  <p id="where"></p>
+  <details class="bk" id="backup" hidden><summary>نسخة احتياطية من المهام</summary>
+    <p>انسخ النص واحفظه، أو الصق نسخة سابقة واضغط «استرجاع» لنقل المهام لمتصفح أو جهاز ثاني.</p>
+    <textarea id="bk-text" aria-label="نص النسخة الاحتياطية"></textarea>
+    <div class="row"><button class="btn ghost" type="button" id="bk-copy">نسخ المهام</button><button class="btn ghost" type="button" id="bk-load">استرجاع من النص</button></div>
+  </details>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PROJ=[['P1747','حوطة المرحلة الثالثة'],['P1652','حوطة المرحلة الثانية'],['P1791','مشروع الحريق'],['P1616','حوطة المرحلة الأولى'],['GEN','عام (بدون مشروع)']];
+const pname=c=>(PROJ.find(p=>p[0]===c)||[c,c])[1];
+const tz='Asia/Riyadh';
+const todayStr=()=>new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(new Date());
+const fD=s=>{if(!s)return '';const d=new Date(s.length===10?s+'T12:00:00+03:00':s);return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',timeZone:tz}).format(d)};
+const dayDiff=s=>Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(todayStr()+'T00:00:00Z'))/864e5);
+function cnt(n){if(n===0)return 'لا مهام';if(n===1)return 'مهمة واحدة';if(n===2)return 'مهمتان';return n+(n<=10?' مهام':' مهمة')}
+const openP=n=>n===1?'مهمة واحدة مفتوحة':n===2?'مهمتان مفتوحتان':cnt(n)+' مفتوحة';
+const S={tasks:[],f:'open',p:'all',editing:null,store:null,last:null};
+
+/* Storage: the Claude artifact keeps tasks in its database (all devices); elsewhere they live in this browser. */
+const LS='pm-tasks-v1';
+const local={kind:'local',
+  load(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return []}},
+  save(){try{localStorage.setItem(LS,JSON.stringify(S.tasks));return true}catch(e){toast('تعذّر الحفظ في هذا المتصفح.');return false}},
+  async put(t){this.save()},async del(id){this.save()}};
+function makeDb(db){return {kind:'db',
+  async put(t){const {id,...b}=t;await db.collection('tasks').doc(id).set(b)},
+  async del(id){await db.collection('tasks').doc(id).delete()},
+  sub(){db.collection('tasks').onSnapshot(s=>{S.tasks=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));$('#state').textContent='';render()},e=>{$('#state').textContent='تعذّر تحميل المهام ('+((e&&e.code)||'خطأ')+').'})}}}
+async function persist(t){try{await S.store.put(t)}catch(e){toast('تعذّر الحفظ، حاول مرة أخرى.')}}
+async function remove(id){try{await S.store.del(id)}catch(e){toast('تعذّر الحذف، حاول مرة أخرى.')}}
+const newId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+function dueTag(t){
+  if(t.done)return '<span class="okd">نُفّذت'+(t.doneAt?' '+esc(fD(t.doneAt)):'')+'</span>';
+  if(!t.due)return '';const d=dayDiff(t.due);
+  if(d<0)return '<span class="late">متأخرة '+(-d===1?'يومًا':-d===2?'يومين':(-d)+(-d<=10?' أيام':' يومًا'))+' · '+esc(fD(t.due))+'</span>';
+  if(d===0)return '<span class="today">موعدها اليوم</span>';
+  if(d===1)return '<span>موعدها بكرة</span>';
+  return '<span>موعدها '+esc(fD(t.due))+'</span>';
+}
+function sorted(a){return a.slice().sort((x,y)=>(x.done-y.done)||(x.done?String(y.doneAt||'').localeCompare(String(x.doneAt||'')):((x.due||'9999')<(y.due||'9999')?-1:(x.due||'9999')>(y.due||'9999')?1:String(y.created).localeCompare(String(x.created)))))}
+function render(){
+  const all=S.tasks,open=all.filter(t=>!t.done),late=open.filter(t=>t.due&&dayDiff(t.due)<0),tod=open.filter(t=>t.due&&dayDiff(t.due)===0);
+  $('#headline').textContent=open.length?(openP(open.length)+(late.length?'، منها '+(late.length===1?'واحدة متأخرة':late.length===2?'اثنتان متأخرتان':late.length+' متأخرة'):'')):(all.length?'كل المهام منفّذة':'لا توجد مهام بعد');
+  $('#sub').textContent=tod.length?(cnt(tod.length)+' موعدها اليوم.'):'سجّل ما يحتاج متابعة، وحدد مشروعه، وأشّر عليه إذا نُفّذ.';
+  $('#figs').innerHTML=[[open.length,'مفتوحة',0],[late.length,'متأخرة',late.length],[all.length-open.length,'منفّذة',0]].map(f=>'<div class="fig"><b class="num'+(f[2]?' hot':'')+'">'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
+  const inP=t=>S.p==='all'||t.project===S.p;
+  $('#fstat').innerHTML=[['open','المفتوحة',open.filter(inP).length],['late','المتأخرة',late.filter(inP).length],['done','المنفّذة',all.filter(t=>t.done&&inP(t)).length],['all','الكل',all.filter(inP).length]].map(c=>'<button type="button" class="chip" data-f="'+c[0]+'" aria-pressed="'+(S.f===c[0])+'">'+c[1]+'<b>'+c[2]+'</b></button>').join('');
+  const inF=t=>S.f==='all'||(S.f==='open'&&!t.done)||(S.f==='done'&&t.done)||(S.f==='late'&&!t.done&&t.due&&dayDiff(t.due)<0);
+  $('#fproj').innerHTML=[['all','كل المشاريع']].concat(PROJ).map(p=>'<button type="button" class="chip" data-p="'+p[0]+'" aria-pressed="'+(S.p===p[0])+'">'+esc(p[1])+'<b>'+all.filter(t=>inF(t)&&(p[0]==='all'||t.project===p[0])).length+'</b></button>').join('');
+  const list=sorted(all.filter(t=>inF(t)&&inP(t)));
+  if(!list.length){$('#list').innerHTML='<li class="empty">'+(all.length?'لا توجد مهام بهذا التصفية.':'ابدأ بكتابة أول مهمة في الخانة فوق، واختر مشروعها.')+'</li>';return}
+  $('#list').innerHTML=list.map(t=>{
+    const ed=S.editing===t.id;
+    return '<li class="task'+(t.done?' done':'')+'" data-id="'+esc(t.id)+'">'+
+    '<input type="checkbox" class="tick" aria-label="تم التنفيذ"'+(t.done?' checked':'')+'>'+
+    '<div>'+(ed?'<div class="edit"><input type="text" class="e-text" maxlength="300" value="'+esc(t.text)+'" aria-label="نص المهمة"><select class="e-proj" aria-label="المشروع">'+PROJ.map(p=>'<option value="'+p[0]+'"'+(p[0]===t.project?' selected':'')+'>'+esc(p[1])+'</option>').join('')+'</select><input type="date" class="e-due" value="'+esc(t.due||'')+'" aria-label="موعد المتابعة"><button type="button" class="btn e-save">حفظ</button><button type="button" class="btn ghost e-cancel">إلغاء</button></div>':
+    '<p class="tx">'+esc(t.text)+'</p><div class="meta"><span class="pj">'+esc(pname(t.project))+'</span>'+dueTag(t)+'<span>سُجّلت '+esc(fD(t.created))+'</span></div>')+'</div>'+
+    (ed?'':'<div class="acts"><button type="button" class="ic e-open" aria-label="تعديل المهمة">تعديل</button><button type="button" class="ic e-del" aria-label="حذف المهمة">حذف</button></div>')+'</li>'}).join('');
+  const f=$('.e-text');if(f)f.focus();
+}
+let tt;function toast(msg,undo){$('#toast-t').textContent=msg;$('#undo').hidden=!undo;S.last=undo||null;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true;S.last=null},6000)}
+$('#undo').addEventListener('click',()=>{const t=S.last;if(!t)return;S.tasks.push(t);persist(t);render();$('#toast').hidden=true;S.last=null});
+$('#t-proj').innerHTML=PROJ.map(p=>'<option value="'+p[0]+'">'+esc(p[1])+'</option>').join('');
+try{const lp=localStorage.getItem('pm-tasks-lastproj');if(lp)$('#t-proj').value=lp}catch(e){}
+$('#add').addEventListener('submit',e=>{e.preventDefault();const text=$('#t-text').value.trim();if(!text){$('#t-text').focus();return}
+  const t={id:newId(),text,project:$('#t-proj').value,due:$('#t-due').value||'',done:false,doneAt:'',created:new Date().toISOString()};
+  S.tasks.push(t);persist(t);try{localStorage.setItem('pm-tasks-lastproj',t.project)}catch(e){}
+  $('#t-text').value='';$('#t-due').value='';if(S.f==='done')S.f='open';render();$('#t-text').focus();toast('أُضيفت المهمة إلى '+pname(t.project)+'.')});
+$('#fstat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){S.f=b.dataset.f;render()}});
+$('#fproj').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){S.p=b.dataset.p;render()}});
+$('#list').addEventListener('change',e=>{if(!e.target.classList.contains('tick'))return;const id=e.target.closest('.task').dataset.id;const t=S.tasks.find(x=>x.id===id);if(!t)return;t.done=e.target.checked;t.doneAt=t.done?new Date().toISOString():'';persist(t);render();if(t.done)toast('أُشّر عليها كمنفّذة.')});
+$('#list').addEventListener('click',e=>{const li=e.target.closest('.task');if(!li)return;const id=li.dataset.id;const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  if(e.target.closest('.e-open')){S.editing=id;render()}
+  else if(e.target.closest('.e-cancel')){S.editing=null;render()}
+  else if(e.target.closest('.e-save')){const v=li.querySelector('.e-text').value.trim();if(!v)return;t.text=v;t.project=li.querySelector('.e-proj').value;t.due=li.querySelector('.e-due').value||'';S.editing=null;persist(t);render()}
+  else if(e.target.closest('.e-del')){S.tasks=S.tasks.filter(x=>x.id!==id);remove(id);render();toast('حُذفت المهمة.',t)}});
+$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('e-text'))e.target.closest('.task').querySelector('.e-save').click();if(e.key==='Escape'&&S.editing){S.editing=null;render()}});
+$('#bk-copy').addEventListener('click',async()=>{const s=JSON.stringify(S.tasks);$('#bk-text').value=s;try{await navigator.clipboard.writeText(s);toast('نُسخت المهام.')}catch(e){$('#bk-text').select();toast('النص جاهز في الخانة، انسخه يدويًا.')}});
+$('#bk-load').addEventListener('click',()=>{let a;try{a=JSON.parse($('#bk-text').value)}catch(e){toast('النص غير صالح.');return}if(!Array.isArray(a)){toast('النص غير صالح.');return}const ids=new Set(S.tasks.map(t=>t.id));let n=0;a.forEach(t=>{if(t&&t.id&&t.text&&!ids.has(t.id)){S.tasks.push({id:String(t.id),text:String(t.text).slice(0,300),project:String(t.project||'GEN'),due:String(t.due||''),done:!!t.done,doneAt:String(t.doneAt||''),created:String(t.created||new Date().toISOString())});n++}});S.store.save&&S.store.save();render();toast(n?('استُرجعت '+cnt(n)+'.'):'لا توجد مهام جديدة في النص.')});
+async function boot(){
+  let db=null;try{db=window.claude&&await window.claude.use('db')}catch(e){}
+  if(db){S.store=makeDb(db);$('#where').textContent='المهام محفوظة في لوحة Claude وتظهر في كل أجهزتك.';S.store.sub();return}
+  S.store=local;S.tasks=local.load();$('#state').textContent='';$('#backup').hidden=false;
+  $('#where').textContent='المهام محفوظة في هذا المتصفح فقط. لنقلها لجهاز ثاني استخدم النسخة الاحتياطية تحت.';render();
+}
+render();boot();
+}
+</script>
+</body>
+</html>

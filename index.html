@@ -130,6 +130,29 @@ const SECTIONS=[
   }
 },
 {
+  id:'tasks',title:'المهام والمتابعات',source:'مهامك',href:'tasks.html',
+  load:async()=>{
+    try{const db=window.claude&&await window.claude.use('db');if(db){const s=await db.collection('tasks').get();return {tasks:s.docs.map(d=>Object.assign({},d.data(),{id:d.id}))}}}catch(e){}
+    let t=[];try{t=JSON.parse(localStorage.getItem('pm-tasks-v1')||'[]')}catch(e){}return {tasks:t};
+  },
+  summary:d=>{
+    const PN={P1747:'حوطة المرحلة الثالثة',P1652:'حوطة المرحلة الثانية',P1791:'مشروع الحريق',P1616:'حوطة المرحلة الأولى',GEN:'عام'};
+    const today=new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(new Date());
+    const dd=s=>Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/864e5);
+    const cnt=n=>n===0?'لا مهام':n===1?'مهمة واحدة':n===2?'مهمتان':n+(n<=10?' مهام':' مهمة');
+    const all=d.tasks||[],open=all.filter(t=>!t.done),lt=open.filter(t=>t.due&&dd(t.due)<0),td=open.filter(t=>t.due&&dd(t.due)===0);
+    const sorted=open.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+    const lead=open.length?((open.length===1?'مهمة واحدة مفتوحة':open.length===2?'مهمتان مفتوحتان':cnt(open.length)+' مفتوحة')+(lt.length?'، منها <b>'+lt.length+' متأخرة</b>.':td.length?'، و'+cnt(td.length)+' موعدها اليوم.':'.')):(all.length?'كل المهام منفّذة.':'لا توجد مهام بعد. أضف أول مهمة من صفحة المهام.');
+    const projs=Object.keys(PN).map(k=>[k,open.filter(t=>t.project===k).length]).filter(x=>x[1]);
+    return {count:open.length,lead,attention:open.length,lateCount:lt.length,
+      headline:'',
+      stats:[[open.length,'مفتوحة'],[lt.length,'متأخرة'],[td.length,'موعدها اليوم'],[all.length-open.length,'منفّذة']],
+      items:sorted.slice(0,4).map(t=>{const x=t.due?dd(t.due):null;return {code:PN[t.project]||t.project,text:t.text,flag:x===null?'بدون موعد':x<0?'متأخرة':x===0?'اليوم':'الموعد '+fmtD(t.due+'T12:00:00+03:00'),hot:x!==null&&x<0}}),
+      chips:projs.map(([k,n])=>({label:esc(PN[k])+' · <bdi>'+n+'</bdi>',hot:false})),
+      synced:null,tally:open.length?[[open.length,'مهمة مفتوحة',lt.length>0]]:[]};
+  }
+},
+{
   id:'sectors',title:'القطاعات والرخص',source:'بوابة الخرائط · بنية',href:'sectors.html',
   load:async()=>{
     try{const db=window.claude&&await window.claude.use('db');if(db){const s=await db.doc('sectors/all').get();if(s.exists)return s.data()}}catch(e){}
@@ -163,7 +186,7 @@ function card(sec,s){
   (s.chips.length?'<div class="prj">'+s.chips.map(c=>'<span class="'+(c.hot?'hot':'')+'">'+c.label+'</span>').join('')+'</div>':'')+
   '<div class="go"><span>'+(s.synced?'آخر تحديث: '+esc(fmtT(s.synced)):'')+'</span><a href="'+esc(sec.href)+'">افتح الصفحة</a></div></section>';
 }
-const NEXT='<section class="card new"><h2>أقسام قادمة</h2><p>كل صفحة نضيفها للوحة يظهر ملخصها هنا تلقائيًا. أمثلة:</p><ul><li>مهام اليوم والمتابعات</li><li>الاجتماعات والمواعيد</li><li>المستخلصات والدفعات</li></ul></section>';
+const NEXT='<section class="card new"><h2>أقسام قادمة</h2><p>كل صفحة نضيفها للوحة يظهر ملخصها هنا تلقائيًا. أمثلة:</p><ul><li>الاجتماعات والمواعيد</li><li>المستخلصات والدفعات</li></ul></section>';
 
 async function boot(){
   $('#today').textContent=fmt(new Date().toISOString(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(new Date());
