@@ -1,13 +1,13 @@
 {
  "meta": {
-  "syncedAt": "2026-12-06T12:05:00+03:00"
+  "syncedAt": "2026-12-07T08:50:00+03:00"
  },
  "projects": [
   {
    "code": "P1747",
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
-   "total": 74,
+   "total": 78,
    "closed": 71,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
@@ -37,6 +37,93 @@
   }
  ],
  "notes": [
+  {
+   "uid": "WH-akmZ",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000093",
+   "code": "",
+   "cat": "HE",
+   "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-06T12:30:00+03:00",
+   "creator": "Khalid I. Almawash",
+   "assignees": [
+    "Mohammed A. Aljohani",
+    "Kareem mohamed elsayed",
+    "Farrag M. Kamel",
+    "Alaaelden Mohamed Shehata",
+    "Ahmed Mohamed Amin"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-08T12:30:00+03:00"
+  },
+  {
+   "uid": "WH-vHFM",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000092",
+   "code": "QUA-049",
+   "cat": "QU",
+   "text": "تحريك المعدات ذات الجنازير على الأسفلت دون إطارات أو ألواح مطاطية، أو تثبيت أرجل المعدات على الأسفلت دون كتل خشبية",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-06T12:09:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Mohammed A. Aljohani",
+    "Ahmed Mohamed Amin",
+    "Kareem mohamed elsayed",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-07T12:09:00+03:00"
+  },
+  {
+   "uid": "WH-PE14",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000091",
+   "code": "QUA-049",
+   "cat": "QU",
+   "text": "تحريك المعدات ذات الجنازير على الأسفلت دون إطارات أو ألواح مطاطية، أو تثبيت أرجل المعدات على الأسفلت دون كتل خشبية",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-06T12:05:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Ahmed Mohamed Amin"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-07T12:05:00+03:00"
+  },
+  {
+   "uid": "WH-7gcL",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000090",
+   "code": "QUA-004",
+   "cat": "QU",
+   "text": "عدم رش طبقة التشريب (MC-70 / MC-1) على كامل سطح طبقة الأساس، أو رش غير منتظم (تجمعات أو مناطق جافة)، أو الفرد قبل جفاف",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-06T12:01:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Ahmed Mohamed Amin",
+    "Alaaelden Mohamed Shehata",
+    "Kareem mohamed elsayed",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-07T12:00:00+03:00"
+  },
   {
    "uid": "WH-2SZb",
    "kind": "hq",
@@ -102,8 +189,28 @@
     "Mohammed A. Aljohani"
    ],
    "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-04T10:51:00+03:00"
+   "comments": 2,
+   "due": "2026-12-04T10:51:00+03:00",
+   "commentsList": [
+    {
+     "by": "Muhammad A. Siddiq",
+     "at": "2026-12-06T12:17:00+03:00",
+     "text": "تم اعاده قص الاسفلت",
+     "attachments": 3
+    },
+    {
+     "by": "Hassan O. Makki",
+     "at": "2026-12-06T12:49:00+03:00",
+     "text": "التعديل ليس وفقا للمواصفات الفنية، يجب أن لا يقل قص الإصلاح عن مسافة 3 متر طولا",
+     "attachments": 0
+    }
+   ],
+   "lastComment": {
+    "by": "Hassan O. Makki",
+    "at": "2026-12-06T12:49:00+03:00",
+    "text": "التعديل ليس وفقا للمواصفات الفنية، يجب أن لا يقل قص الإصلاح عن مسافة 3 متر طولا",
+    "attachments": 0
+   }
   },
   {
    "uid": "WH-H6qI",
