@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-08T14:45:00+03:00"
+  "syncedAt": "2026-12-08T17:45:00+03:00"
  },
  "projects": [
   {
@@ -8,7 +8,7 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 89,
-   "closed": 79,
+   "closed": 81,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
@@ -45,7 +45,7 @@
    "code": "HSE-012",
    "cat": "HE",
    "text": "وجود تكهفات أو انهيارات جزئية أو تشققات في جوانب الحفرية أو أسفل الأرصفة والخدمات المجاورة",
-   "status": "pending",
+   "status": "in_progress",
    "sig": "High",
    "created": "2026-12-08T13:54:00+03:00",
    "creator": "Muath Alshehri",
@@ -62,27 +62,6 @@
    "due": "2026-12-09T13:54:00+03:00"
   },
   {
-   "uid": "WH-gTPC",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000100",
-   "code": "QUA-029",
-   "cat": "QU",
-   "text": "الاستمرار في الردم دون اختبار كثافة حقلية مطابق لكل طبقة",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-08T13:29:00+03:00",
-   "creator": "Hassan O. Makki",
-   "assignees": [
-    "Alaaelden Mohamed Shehata",
-    "Ahmed Mohamed Amin",
-    "Shaker Al-Haqbani"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-11T13:29:00+03:00"
-  },
-  {
    "uid": "WH-9XHK",
    "kind": "hq",
    "project": "P1747",
@@ -90,7 +69,7 @@
    "code": "QUA-005",
    "cat": "QU",
    "text": "عدم دهان أطراف الأسفلت القائم وأسطح الطبقات بالمادة اللاصقة (RC-70 / RC-2) قبل الفرد",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-08T13:21:00+03:00",
    "creator": "Hassan O. Makki",
@@ -134,7 +113,7 @@
    "code": "HSE-034",
    "cat": "HE",
    "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-08T13:13:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -157,7 +136,7 @@
    "code": "QUA-049",
    "cat": "QU",
    "text": "تحريك المعدات ذات الجنازير على الأسفلت دون إطارات أو ألواح مطاطية، أو تثبيت أرجل المعدات على الأسفلت دون كتل خشبية",
-   "status": "pending",
+   "status": "in_progress",
    "sig": "High",
    "created": "2026-12-08T13:13:00+03:00",
    "creator": "Hassan O. Makki",
@@ -168,8 +147,22 @@
     "Mohamed S. Elzayed"
    ],
    "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-09T13:09:00+03:00"
+   "comments": 1,
+   "due": "2026-12-09T13:09:00+03:00",
+   "commentsList": [
+    {
+     "by": "Ahmed Mohamed Amin",
+     "at": "2026-12-08T15:59:00+03:00",
+     "text": "تم اتخاذ الاجراءات التصحيحية للملاحظة وسيتم فحص الاسفلت المجاور بعد الانتهاء من الحفر وفي حاله وجود اي تلفيات سيتم تلافيها في اعمال الكشط والسفلته للقطاع",
+     "attachments": 0
+    }
+   ],
+   "lastComment": {
+    "by": "Ahmed Mohamed Amin",
+    "at": "2026-12-08T15:59:00+03:00",
+    "text": "تم اتخاذ الاجراءات التصحيحية للملاحظة وسيتم فحص الاسفلت المجاور بعد الانتهاء من الحفر وفي حاله وجود اي تلفيات سيتم تلافيها في اعمال الكشط والسفلته للقطاع",
+    "attachments": 0
+   }
   },
   {
    "uid": "WH-6YxL",
@@ -179,7 +172,7 @@
    "code": "HSE-032",
    "cat": "HE",
    "text": "عدم إحاطة كامل حدود موقع العمل والحفريات بحواجز خرسانية أو مؤقتة متصلة",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-08T13:10:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -196,29 +189,6 @@
    "due": null
   },
   {
-   "uid": "WH-XZYc",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000094",
-   "code": "QUA-049",
-   "cat": "QU",
-   "text": "تحريك المعدات ذات الجنازير على الأسفلت دون إطارات أو ألواح مطاطية، أو تثبيت أرجل المعدات على الأسفلت دون كتل خشبية",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-08T13:08:00+03:00",
-   "creator": "Hassan O. Makki",
-   "assignees": [
-    "Alaaelden Mohamed Shehata",
-    "Mohamed S. Elzayed",
-    "Shaker Al-Haqbani",
-    "Ahmed Mohamed Amin",
-    "Mohammed A. Aljohani"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-09T13:08:00+03:00"
-  },
-  {
    "uid": "WH-dWEg",
    "kind": "hq",
    "project": "P1652",
@@ -226,7 +196,7 @@
    "code": "HSE-007",
    "cat": "HE",
    "text": "تراكم المخلفات داخل الموقع بما يسبب خطر التعثر أو الحريق أو تشوهاً بصرياً",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-08T11:37:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -272,7 +242,7 @@
    "code": "QUA-005",
    "cat": "QU",
    "text": "عدم دهان أطراف الأسفلت القائم وأسطح الطبقات بالمادة اللاصقة (RC-70 / RC-2) قبل الفرد",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-06T11:55:00+03:00",
    "creator": "Hassan O. Makki",
