@@ -1,13 +1,13 @@
 {
  "meta": {
-  "syncedAt": "2026-12-08T12:00:00+03:00"
+  "syncedAt": "2026-12-08T13:35:00+03:00"
  },
  "projects": [
   {
    "code": "P1747",
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
-   "total": 81,
+   "total": 87,
    "closed": 79,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
@@ -37,6 +37,142 @@
   }
  ],
  "notes": [
+  {
+   "uid": "WH-9XHK",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000099",
+   "code": "QUA-005",
+   "cat": "QU",
+   "text": "عدم دهان أطراف الأسفلت القائم وأسطح الطبقات بالمادة اللاصقة (RC-70 / RC-2) قبل الفرد",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-08T13:21:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Alaaelden Mohamed Shehata",
+    "Ahmed Mohamed Amin",
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-09T13:21:00+03:00"
+  },
+  {
+   "uid": "WH-36MM",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000098",
+   "code": "QUA-021",
+   "cat": "GE",
+   "text": "وجود مواد أو أنابيب أو قطع خاصة بالموقع غير معتمدة (MAT) أو غير مفحوصة عند الاستلام (MIR)، أو دون بيانات تعريف المصنع",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-08T13:18:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Alaaelden Mohamed Shehata",
+    "Ahmed Mohamed Amin",
+    "Kareem mohamed elsayed",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-11T13:17:00+03:00"
+  },
+  {
+   "uid": "WH-8QES",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000097",
+   "code": "HSE-034",
+   "cat": "HE",
+   "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-08T13:13:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Alaaelden Mohamed Shehata",
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed",
+    "Farrag M. Kamel",
+    "Muhammad A. Siddiq"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-10T13:12:00+03:00"
+  },
+  {
+   "uid": "WH-oHwz",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000096",
+   "code": "QUA-049",
+   "cat": "QU",
+   "text": "تحريك المعدات ذات الجنازير على الأسفلت دون إطارات أو ألواح مطاطية، أو تثبيت أرجل المعدات على الأسفلت دون كتل خشبية",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-08T13:13:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Mohammed A. Aljohani",
+    "Ahmed Mohamed Amin",
+    "Mohamed S. Elzayed"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-09T13:09:00+03:00"
+  },
+  {
+   "uid": "WH-6YxL",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000095",
+   "code": "HSE-032",
+   "cat": "HE",
+   "text": "عدم إحاطة كامل حدود موقع العمل والحفريات بحواجز خرسانية أو مؤقتة متصلة",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-08T13:10:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Muhammad A. Siddiq",
+    "Farrag M. Kamel",
+    "Mohamed S. Elzayed",
+    "Kareem mohamed elsayed",
+    "Alaaelden Mohamed Shehata",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": null
+  },
+  {
+   "uid": "WH-XZYc",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000094",
+   "code": "QUA-049",
+   "cat": "QU",
+   "text": "تحريك المعدات ذات الجنازير على الأسفلت دون إطارات أو ألواح مطاطية، أو تثبيت أرجل المعدات على الأسفلت دون كتل خشبية",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-08T13:08:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Alaaelden Mohamed Shehata",
+    "Mohamed S. Elzayed",
+    "Shaker Al-Haqbani",
+    "Ahmed Mohamed Amin",
+    "Mohammed A. Aljohani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-09T13:08:00+03:00"
+  },
   {
    "uid": "WH-dWEg",
    "kind": "hq",

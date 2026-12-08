@@ -145,7 +145,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={openCm:new Set(),notes:[],projects:[],meta:null,follow:{},f:'all',p:'all',sort:'old',db:null,ro:false,ready:{n:0,p:0,m:0},pend:false};
 const ST={pending:'بانتظار المعالجة',in_progress:'قيد المعالجة',completed:'مكتملة، بانتظار الإغلاق',open:'مفتوحة'};
-const CAT={HE:'السلامة',QU:'الجودة'};
+const CAT={HE:'السلامة',QU:'الجودة',GE:'عام'};
 const SIG={High:'أهمية عالية',Medium:'أهمية متوسطة',Low:'أهمية منخفضة'};
 const tz='Asia/Riyadh';
 const fmtD=(iso,y)=>{const d=new Date(iso);if(isNaN(d))return '';return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',Object.assign({day:'numeric',month:'long',timeZone:tz},y?{year:'numeric'}:{})).format(d)};
