@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-08T08:20:00+03:00"
+  "syncedAt": "2026-12-08T12:00:00+03:00"
  },
  "projects": [
   {
@@ -8,14 +8,14 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 81,
-   "closed": 78,
+   "closed": 79,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
    "code": "P1652",
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
-   "total": 129,
+   "total": 131,
    "closed": 128,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
@@ -38,40 +38,50 @@
  ],
  "notes": [
   {
-   "uid": "WH-2SZb",
+   "uid": "WH-dWEg",
    "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000089",
-   "code": "QUA-005",
-   "cat": "QU",
-   "text": "عدم دهان أطراف الأسفلت القائم وأسطح الطبقات بالمادة اللاصقة (RC-70 / RC-2) قبل الفرد",
+   "project": "P1652",
+   "rec": "SOI-000138",
+   "code": "HSE-007",
+   "cat": "HE",
+   "text": "تراكم المخلفات داخل الموقع بما يسبب خطر التعثر أو الحريق أو تشوهاً بصرياً",
    "status": "pending",
    "sig": "High",
-   "created": "2026-12-06T11:58:00+03:00",
-   "creator": "Hassan O. Makki",
+   "created": "2026-12-08T11:37:00+03:00",
+   "creator": "Majed M. Alshahrani",
    "assignees": [
+    "Muhammad A. Siddiq",
     "Kareem mohamed elsayed",
-    "Alaaelden Mohamed Shehata",
     "Shaker Al-Haqbani",
-    "Ahmed Mohamed Amin"
+    "Abdalla S. Elmeligy",
+    "Alaaelden Mohamed Shehata"
    ],
    "moreAssignees": false,
-   "comments": 1,
-   "due": "2026-12-07T11:58:00+03:00",
-   "commentsList": [
-    {
-     "by": "Hassan O. Makki",
-     "at": "2026-12-07T10:40:00+03:00",
-     "text": "يجب ارسال صورة من نفس الموقع",
-     "attachments": 0
-    }
+   "comments": 0,
+   "due": "2026-12-09T11:35:00+03:00"
+  },
+  {
+   "uid": "WH-wA60",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000137",
+   "code": "HSE-027",
+   "cat": "HE",
+   "text": "تشغيل معدات أو آليات بأجزاء متحركة مكشوفة (سيور، تروس، أعمدة دوارة) دون أغطية حماية",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-08T11:34:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed",
+    "Abdalla S. Elmeligy",
+    "Alaaelden Mohamed Shehata",
+    "Muhammad A. Siddiq"
    ],
-   "lastComment": {
-    "by": "Hassan O. Makki",
-    "at": "2026-12-07T10:40:00+03:00",
-    "text": "يجب ارسال صورة من نفس الموقع",
-    "attachments": 0
-   }
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-09T11:32:00+03:00"
   },
   {
    "uid": "WH-CkJo",
@@ -147,7 +157,7 @@
    "code": "QUA-006",
    "cat": "QU",
    "text": "فرد الخلطة الإسفلتية دون قياس موثق لدرجة حرارتها عند الاستلام والفرد، أو دون خلطة تصميمية معتمدة",
-   "status": "in_progress",
+   "status": "completed",
    "sig": "High",
    "created": "2026-11-30T11:30:00+03:00",
    "creator": "Hassan O. Makki",
