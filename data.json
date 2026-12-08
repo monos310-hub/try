@@ -1,30 +1,30 @@
 {
  "meta": {
-  "syncedAt": "2026-12-07T14:45:00+03:00"
+  "syncedAt": "2026-12-08T08:20:00+03:00"
  },
  "projects": [
   {
    "code": "P1747",
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
-   "total": 78,
-   "closed": 75,
+   "total": 81,
+   "closed": 78,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
    "code": "P1652",
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
-   "total": 125,
-   "closed": 124,
+   "total": 129,
+   "closed": 128,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
   {
    "code": "P1791",
    "order": 3,
    "short": "استكمال مشاريع المياه بالحريق",
-   "total": 22,
-   "closed": 22,
+   "total": 25,
+   "closed": 25,
    "url": "https://home.whitehelmet.sa/project-d/5251fff5-19cb-4d11-bb57-ae4244c55724/observations?project_id=5251fff5-19cb-4d11-bb57-ae4244c55724&type%5B0%5D=issue"
   },
   {
