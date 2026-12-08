@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-08T17:45:00+03:00"
+  "syncedAt": "2026-12-08T21:35:00+03:00"
  },
  "projects": [
   {
@@ -45,7 +45,7 @@
    "code": "HSE-012",
    "cat": "HE",
    "text": "وجود تكهفات أو انهيارات جزئية أو تشققات في جوانب الحفرية أو أسفل الأرصفة والخدمات المجاورة",
-   "status": "in_progress",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-08T13:54:00+03:00",
    "creator": "Muath Alshehri",
@@ -219,7 +219,7 @@
    "code": "HSE-027",
    "cat": "HE",
    "text": "تشغيل معدات أو آليات بأجزاء متحركة مكشوفة (سيور، تروس، أعمدة دوارة) دون أغطية حماية",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-08T11:34:00+03:00",
    "creator": "Majed M. Alshahrani",
