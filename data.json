@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-09T11:15:00+03:00"
+  "syncedAt": "2026-12-09T15:35:00+03:00"
  },
  "projects": [
   {
@@ -149,7 +149,7 @@
    "code": "HSE-027",
    "cat": "HE",
    "text": "تشغيل معدات أو آليات بأجزاء متحركة مكشوفة (سيور، تروس، أعمدة دوارة) دون أغطية حماية",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-08T11:34:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -161,7 +161,7 @@
     "Muhammad A. Siddiq"
    ],
    "moreAssignees": false,
-   "comments": 1,
+   "comments": 2,
    "due": "2026-12-09T11:32:00+03:00",
    "commentsList": [
     {
@@ -169,12 +169,18 @@
      "at": "2026-12-09T08:17:00+03:00",
      "text": "مع التحية صورة المعالجة غير مطابقة",
      "attachments": 0
+    },
+    {
+     "by": "Muhammad A. Siddiq",
+     "at": "2026-12-09T15:06:00+03:00",
+     "text": "تم ابعاد المعدة لصيانتها واستبدالها بمعدة اخرى",
+     "attachments": 0
     }
    ],
    "lastComment": {
-    "by": "Majed M. Alshahrani",
-    "at": "2026-12-09T08:17:00+03:00",
-    "text": "مع التحية صورة المعالجة غير مطابقة",
+    "by": "Muhammad A. Siddiq",
+    "at": "2026-12-09T15:06:00+03:00",
+    "text": "تم ابعاد المعدة لصيانتها واستبدالها بمعدة اخرى",
     "attachments": 0
    }
   },
