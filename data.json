@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-09T08:50:00+03:00"
+  "syncedAt": "2026-12-09T09:05:00+03:00"
  },
  "projects": [
   {
@@ -209,7 +209,7 @@
    "code": "QUA-048",
    "cat": "QU",
    "text": "الحفر دون قص الأسفلت بالمنشار، أو قص غير مستقيم، أو وجود تكسير وتشققات في الأسفلت خارج خط القص",
-   "status": "in_progress",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-03T10:53:00+03:00",
    "creator": "Hassan O. Makki",
