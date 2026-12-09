@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-08T21:35:00+03:00"
+  "syncedAt": "2026-12-09T08:50:00+03:00"
  },
  "projects": [
   {
@@ -8,7 +8,7 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 89,
-   "closed": 81,
+   "closed": 83,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
@@ -16,7 +16,7 @@
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
    "total": 131,
-   "closed": 128,
+   "closed": 129,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
   {
@@ -106,29 +106,6 @@
    "due": "2026-12-11T13:17:00+03:00"
   },
   {
-   "uid": "WH-8QES",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000097",
-   "code": "HSE-034",
-   "cat": "HE",
-   "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-08T13:13:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Alaaelden Mohamed Shehata",
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Farrag M. Kamel",
-    "Muhammad A. Siddiq"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-10T13:12:00+03:00"
-  },
-  {
    "uid": "WH-oHwz",
    "kind": "hq",
    "project": "P1747",
@@ -165,53 +142,6 @@
    }
   },
   {
-   "uid": "WH-6YxL",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000095",
-   "code": "HSE-032",
-   "cat": "HE",
-   "text": "عدم إحاطة كامل حدود موقع العمل والحفريات بحواجز خرسانية أو مؤقتة متصلة",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-08T13:10:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Muhammad A. Siddiq",
-    "Farrag M. Kamel",
-    "Mohamed S. Elzayed",
-    "Kareem mohamed elsayed",
-    "Alaaelden Mohamed Shehata",
-    "Shaker Al-Haqbani"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": null
-  },
-  {
-   "uid": "WH-dWEg",
-   "kind": "hq",
-   "project": "P1652",
-   "rec": "SOI-000138",
-   "code": "HSE-007",
-   "cat": "HE",
-   "text": "تراكم المخلفات داخل الموقع بما يسبب خطر التعثر أو الحريق أو تشوهاً بصرياً",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-08T11:37:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Muhammad A. Siddiq",
-    "Kareem mohamed elsayed",
-    "Shaker Al-Haqbani",
-    "Abdalla S. Elmeligy",
-    "Alaaelden Mohamed Shehata"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-09T11:35:00+03:00"
-  },
-  {
    "uid": "WH-wA60",
    "kind": "hq",
    "project": "P1652",
@@ -219,7 +149,7 @@
    "code": "HSE-027",
    "cat": "HE",
    "text": "تشغيل معدات أو آليات بأجزاء متحركة مكشوفة (سيور، تروس، أعمدة دوارة) دون أغطية حماية",
-   "status": "completed",
+   "status": "pending",
    "sig": "High",
    "created": "2026-12-08T11:34:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -231,8 +161,22 @@
     "Muhammad A. Siddiq"
    ],
    "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-09T11:32:00+03:00"
+   "comments": 1,
+   "due": "2026-12-09T11:32:00+03:00",
+   "commentsList": [
+    {
+     "by": "Majed M. Alshahrani",
+     "at": "2026-12-09T08:17:00+03:00",
+     "text": "مع التحية صورة المعالجة غير مطابقة",
+     "attachments": 0
+    }
+   ],
+   "lastComment": {
+    "by": "Majed M. Alshahrani",
+    "at": "2026-12-09T08:17:00+03:00",
+    "text": "مع التحية صورة المعالجة غير مطابقة",
+    "attachments": 0
+   }
   },
   {
    "uid": "WH-CkJo",
