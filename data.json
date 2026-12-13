@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-13T09:05:00+03:00"
+  "syncedAt": "2026-12-13T12:25:00+03:00"
  },
  "projects": [
   {
@@ -23,7 +23,7 @@
    "code": "P1791",
    "order": 3,
    "short": "استكمال مشاريع المياه بالحريق",
-   "total": 25,
+   "total": 26,
    "closed": 25,
    "url": "https://home.whitehelmet.sa/project-d/5251fff5-19cb-4d11-bb57-ae4244c55724/observations?project_id=5251fff5-19cb-4d11-bb57-ae4244c55724&type%5B0%5D=issue"
   },
@@ -37,6 +37,29 @@
   }
  ],
  "notes": [
+  {
+   "uid": "WH-LM39",
+   "kind": "hq",
+   "project": "P1791",
+   "rec": "SOI-000026",
+   "code": "QUA-006",
+   "cat": "QU",
+   "text": "فرد الخلطة الإسفلتية دون قياس موثق لدرجة حرارتها عند الاستلام والفرد، أو دون خلطة تصميمية معتمدة",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-13T09:19:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Kareem mohamed elsayed",
+    "Alaaelden Mohamed Shehata",
+    "Mohammed A. Aljohani",
+    "Ahmed Mohamed Amin",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-17T09:19:00+03:00"
+  },
   {
    "uid": "WH-D6cq",
    "kind": "hq",
@@ -66,7 +89,7 @@
    "code": "QUA-021",
    "cat": "GE",
    "text": "وجود مواد أو أنابيب أو قطع خاصة بالموقع غير معتمدة (MAT) أو غير مفحوصة عند الاستلام (MIR)، أو دون بيانات تعريف المصنع",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-08T13:18:00+03:00",
    "creator": "Hassan O. Makki",
