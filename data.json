@@ -1,14 +1,14 @@
 {
  "meta": {
-  "syncedAt": "2026-12-13T12:45:00+03:00"
+  "syncedAt": "2026-12-13T15:35:00+03:00"
  },
  "projects": [
   {
    "code": "P1747",
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
-   "total": 90,
-   "closed": 88,
+   "total": 94,
+   "closed": 89,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
@@ -37,6 +37,100 @@
   }
  ],
  "notes": [
+  {
+   "uid": "WH-80SA",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000106",
+   "code": "QUA-042",
+   "cat": "QU",
+   "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-13T13:05:00+03:00",
+   "creator": "Fahad M. Alkahatani",
+   "assignees": [
+    "Mohamed A. Haroun",
+    "Ahmed B. Amin",
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed",
+    "Muhammad A. Siddiq"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-14T13:03:00+03:00"
+  },
+  {
+   "uid": "WH-s0hd",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000105",
+   "code": "HSE-010",
+   "cat": "HE",
+   "text": "عدم تدعيم جوانب الحفرية أو تدريجها أو ميلها بزاوية مستقرة في الحفريات التي يتجاوز عمقها 1.2 م",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-13T13:03:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed",
+    "Farrag M. Kamel",
+    "Mohamed S. Elzayed",
+    "Mohammed A. Aljohani",
+    "Alaaelden Mohamed Shehata",
+    "Muhammad A. Siddiq"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-14T13:03:00+03:00"
+  },
+  {
+   "uid": "WH-rcQO",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000104",
+   "code": "QUA-048",
+   "cat": "QU",
+   "text": "الحفر دون قص الأسفلت بالمنشار، أو قص غير مستقيم، أو وجود تكسير وتشققات في الأسفلت خارج خط القص",
+   "status": "pending",
+   "sig": "Medium",
+   "created": "2026-12-13T13:00:00+03:00",
+   "creator": "Fahad M. Alkahatani",
+   "assignees": [
+    "Ahmed B. Amin",
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed",
+    "Mohamed A. Haroun",
+    "Muhammad A. Siddiq"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-15T12:57:00+03:00"
+  },
+  {
+   "uid": "WH-SNhQ",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000103",
+   "code": "HSE-012",
+   "cat": "HE",
+   "text": "وجود تكهفات أو انهيارات جزئية أو تشققات في جوانب الحفرية أو أسفل الأرصفة والخدمات المجاورة",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-13T12:57:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Farrag M. Kamel",
+    "Alaaelden Mohamed Shehata",
+    "Mohamed S. Elzayed",
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-14T12:55:00+03:00"
+  },
   {
    "uid": "WH-LM39",
    "kind": "hq",
@@ -80,28 +174,6 @@
    "moreAssignees": false,
    "comments": 0,
    "due": "2026-12-12T14:16:00+03:00"
-  },
-  {
-   "uid": "WH-36MM",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000098",
-   "code": "QUA-021",
-   "cat": "GE",
-   "text": "وجود مواد أو أنابيب أو قطع خاصة بالموقع غير معتمدة (MAT) أو غير مفحوصة عند الاستلام (MIR)، أو دون بيانات تعريف المصنع",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-08T13:18:00+03:00",
-   "creator": "Hassan O. Makki",
-   "assignees": [
-    "Alaaelden Mohamed Shehata",
-    "Ahmed Mohamed Amin",
-    "Kareem mohamed elsayed",
-    "Shaker Al-Haqbani"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-11T13:17:00+03:00"
   },
   {
    "uid": "WH-wA60",
