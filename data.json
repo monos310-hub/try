@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-14T09:05:00+03:00"
+  "syncedAt": "2026-12-14T14:35:00+03:00"
  },
  "projects": [
   {
@@ -8,15 +8,15 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 94,
-   "closed": 89,
+   "closed": 90,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
    "code": "P1652",
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
-   "total": 131,
-   "closed": 130,
+   "total": 134,
+   "closed": 131,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
   {
@@ -24,7 +24,7 @@
    "order": 3,
    "short": "استكمال مشاريع المياه بالحريق",
    "total": 26,
-   "closed": 25,
+   "closed": 26,
    "url": "https://home.whitehelmet.sa/project-d/5251fff5-19cb-4d11-bb57-ae4244c55724/observations?project_id=5251fff5-19cb-4d11-bb57-ae4244c55724&type%5B0%5D=issue"
   },
   {
@@ -37,6 +37,79 @@
   }
  ],
  "notes": [
+  {
+   "uid": "WH-yrdF",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000141",
+   "code": "HSE-012",
+   "cat": "HE",
+   "text": "وجود تكهفات أو انهيارات جزئية أو تشققات في جوانب الحفرية أو أسفل الأرصفة والخدمات المجاورة",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-14T14:04:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Mohammed A. Aljohani",
+    "Mohamed S. Elzayed",
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed",
+    "Farrag M. Kamel",
+    "Abdalla S. Elmeligy",
+    "Alaaelden Mohamed Shehata"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-15T14:03:00+03:00"
+  },
+  {
+   "uid": "WH-1E11",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000140",
+   "code": "HSE-013",
+   "cat": "HE",
+   "text": "تجمع المياه الجوفية أو مياه الأمطار في الخندق مع وجود عمال داخله أو بما يهدد استقرار جوانبه",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-14T14:00:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Shaker Al-Haqbani",
+    "Kareem mohamed elsayed",
+    "Mohamed S. Elzayed",
+    "Abdalla S. Elmeligy",
+    "Alaaelden Mohamed Shehata"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-15T13:59:00+03:00"
+  },
+  {
+   "uid": "WH-p9j3",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000139",
+   "code": "HSE-034",
+   "cat": "HE",
+   "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-14T13:56:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Kareem mohamed elsayed",
+    "Abdalla S. Elmeligy",
+    "Shaker Al-Haqbani",
+    "Mohamed S. Elzayed",
+    "Mohammed A. Aljohani",
+    "Farrag M. Kamel",
+    "Alaaelden Mohamed Shehata"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-15T13:54:00+03:00"
+  },
   {
    "uid": "WH-80SA",
    "kind": "hq",
@@ -105,8 +178,22 @@
     "Muhammad A. Siddiq"
    ],
    "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-15T12:57:00+03:00"
+   "comments": 1,
+   "due": "2026-12-15T12:57:00+03:00",
+   "commentsList": [
+    {
+     "by": "Ahmed Mohamed Amin",
+     "at": "2026-12-14T13:32:00+03:00",
+     "text": "تم عمل اللازم",
+     "attachments": 1
+    }
+   ],
+   "lastComment": {
+    "by": "Ahmed Mohamed Amin",
+    "at": "2026-12-14T13:32:00+03:00",
+    "text": "تم عمل اللازم",
+    "attachments": 1
+   }
   },
   {
    "uid": "WH-SNhQ",
@@ -130,99 +217,6 @@
    "moreAssignees": false,
    "comments": 0,
    "due": "2026-12-14T12:55:00+03:00"
-  },
-  {
-   "uid": "WH-LM39",
-   "kind": "hq",
-   "project": "P1791",
-   "rec": "SOI-000026",
-   "code": "QUA-006",
-   "cat": "QU",
-   "text": "فرد الخلطة الإسفلتية دون قياس موثق لدرجة حرارتها عند الاستلام والفرد، أو دون خلطة تصميمية معتمدة",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-13T09:19:00+03:00",
-   "creator": "Hassan O. Makki",
-   "assignees": [
-    "Kareem mohamed elsayed",
-    "Alaaelden Mohamed Shehata",
-    "Mohammed A. Aljohani",
-    "Ahmed Mohamed Amin",
-    "Shaker Al-Haqbani"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-17T09:19:00+03:00"
-  },
-  {
-   "uid": "WH-D6cq",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000102",
-   "code": "QUA-031",
-   "cat": "QU",
-   "text": "عدم تدريج (Benching) نهايات طبقات الردم عند التقاء الردم الجديد بالقائم",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-10T14:16:00+03:00",
-   "creator": "Hassan O. Makki",
-   "assignees": [
-    "Shaker Al-Haqbani",
-    "Ahmed Mohamed Amin",
-    "Alaaelden Mohamed Shehata"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-12T14:16:00+03:00"
-  },
-  {
-   "uid": "WH-wA60",
-   "kind": "hq",
-   "project": "P1652",
-   "rec": "SOI-000137",
-   "code": "HSE-027",
-   "cat": "HE",
-   "text": "تشغيل معدات أو آليات بأجزاء متحركة مكشوفة (سيور، تروس، أعمدة دوارة) دون أغطية حماية",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-08T11:34:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Abdalla S. Elmeligy",
-    "Alaaelden Mohamed Shehata",
-    "Muhammad A. Siddiq"
-   ],
-   "moreAssignees": false,
-   "comments": 3,
-   "due": "2026-12-09T11:32:00+03:00",
-   "commentsList": [
-    {
-     "by": "Majed M. Alshahrani",
-     "at": "2026-12-09T08:17:00+03:00",
-     "text": "مع التحية صورة المعالجة غير مطابقة",
-     "attachments": 0
-    },
-    {
-     "by": "Muhammad A. Siddiq",
-     "at": "2026-12-09T15:06:00+03:00",
-     "text": "تم ابعاد المعدة لصيانتها واستبدالها بمعدة اخرى",
-     "attachments": 0
-    },
-    {
-     "by": "Majed M. Alshahrani",
-     "at": "2026-12-13T08:54:00+03:00",
-     "text": "الملاحظة هي عدم حماية الخدمات نامل ارفاق صور المعالجة",
-     "attachments": 0
-    }
-   ],
-   "lastComment": {
-    "by": "Majed M. Alshahrani",
-    "at": "2026-12-13T08:54:00+03:00",
-    "text": "الملاحظة هي عدم حماية الخدمات نامل ارفاق صور المعالجة",
-    "attachments": 0
-   }
   },
   {
    "uid": "WH-NEI2SZJF",
