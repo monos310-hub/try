@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-15T11:15:00+03:00"
+  "syncedAt": "2026-12-15T14:35:00+03:00"
  },
  "projects": [
   {
@@ -8,7 +8,7 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 94,
-   "closed": 92,
+   "closed": 94,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
@@ -16,7 +16,7 @@
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
    "total": 134,
-   "closed": 132,
+   "closed": 134,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
   {
@@ -37,130 +37,6 @@
   }
  ],
  "notes": [
-  {
-   "uid": "WH-yrdF",
-   "kind": "hq",
-   "project": "P1652",
-   "rec": "SOI-000141",
-   "code": "HSE-012",
-   "cat": "HE",
-   "text": "وجود تكهفات أو انهيارات جزئية أو تشققات في جوانب الحفرية أو أسفل الأرصفة والخدمات المجاورة",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-14T14:04:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Mohammed A. Aljohani",
-    "Mohamed S. Elzayed",
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Farrag M. Kamel",
-    "Abdalla S. Elmeligy",
-    "Alaaelden Mohamed Shehata"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-15T14:03:00+03:00"
-  },
-  {
-   "uid": "WH-p9j3",
-   "kind": "hq",
-   "project": "P1652",
-   "rec": "SOI-000139",
-   "code": "HSE-034",
-   "cat": "HE",
-   "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-14T13:56:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Kareem mohamed elsayed",
-    "Abdalla S. Elmeligy",
-    "Shaker Al-Haqbani",
-    "Mohamed S. Elzayed",
-    "Mohammed A. Aljohani",
-    "Farrag M. Kamel",
-    "Alaaelden Mohamed Shehata"
-   ],
-   "moreAssignees": false,
-   "comments": 1,
-   "due": "2026-12-15T13:54:00+03:00",
-   "commentsList": [
-    {
-     "by": "Majed M. Alshahrani",
-     "at": "2026-12-15T10:25:00+03:00",
-     "text": "الشبك غير مطابق يلزم شد الشبك وتثبيته جديا في القواعد والدعامات الجانبية",
-     "attachments": 0
-    }
-   ],
-   "lastComment": {
-    "by": "Majed M. Alshahrani",
-    "at": "2026-12-15T10:25:00+03:00",
-    "text": "الشبك غير مطابق يلزم شد الشبك وتثبيته جديا في القواعد والدعامات الجانبية",
-    "attachments": 0
-   }
-  },
-  {
-   "uid": "WH-rcQO",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000104",
-   "code": "QUA-048",
-   "cat": "QU",
-   "text": "الحفر دون قص الأسفلت بالمنشار، أو قص غير مستقيم، أو وجود تكسير وتشققات في الأسفلت خارج خط القص",
-   "status": "pending",
-   "sig": "Medium",
-   "created": "2026-12-13T13:00:00+03:00",
-   "creator": "Fahad M. Alkahatani",
-   "assignees": [
-    "Ahmed B. Amin",
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Mohamed A. Haroun",
-    "Muhammad A. Siddiq"
-   ],
-   "moreAssignees": false,
-   "comments": 1,
-   "due": "2026-12-15T12:57:00+03:00",
-   "commentsList": [
-    {
-     "by": "Ahmed Mohamed Amin",
-     "at": "2026-12-14T13:32:00+03:00",
-     "text": "تم عمل اللازم",
-     "attachments": 1
-    }
-   ],
-   "lastComment": {
-    "by": "Ahmed Mohamed Amin",
-    "at": "2026-12-14T13:32:00+03:00",
-    "text": "تم عمل اللازم",
-    "attachments": 1
-   }
-  },
-  {
-   "uid": "WH-SNhQ",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000103",
-   "code": "HSE-012",
-   "cat": "HE",
-   "text": "وجود تكهفات أو انهيارات جزئية أو تشققات في جوانب الحفرية أو أسفل الأرصفة والخدمات المجاورة",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-13T12:57:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Farrag M. Kamel",
-    "Alaaelden Mohamed Shehata",
-    "Mohamed S. Elzayed",
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-14T12:55:00+03:00"
-  },
   {
    "uid": "WH-NEI2SZJF",
    "kind": "unifier",
