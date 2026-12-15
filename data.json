@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-15T09:20:00+03:00"
+  "syncedAt": "2026-12-15T11:15:00+03:00"
  },
  "projects": [
   {
@@ -8,7 +8,7 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 94,
-   "closed": 91,
+   "closed": 92,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
@@ -16,7 +16,7 @@
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
    "total": 134,
-   "closed": 131,
+   "closed": 132,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
   {
@@ -63,29 +63,6 @@
    "due": "2026-12-15T14:03:00+03:00"
   },
   {
-   "uid": "WH-1E11",
-   "kind": "hq",
-   "project": "P1652",
-   "rec": "SOI-000140",
-   "code": "HSE-013",
-   "cat": "HE",
-   "text": "تجمع المياه الجوفية أو مياه الأمطار في الخندق مع وجود عمال داخله أو بما يهدد استقرار جوانبه",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-14T14:00:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Mohamed S. Elzayed",
-    "Abdalla S. Elmeligy",
-    "Alaaelden Mohamed Shehata"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-15T13:59:00+03:00"
-  },
-  {
    "uid": "WH-p9j3",
    "kind": "hq",
    "project": "P1652",
@@ -93,7 +70,7 @@
    "code": "HSE-034",
    "cat": "HE",
    "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
-   "status": "completed",
+   "status": "pending",
    "sig": "High",
    "created": "2026-12-14T13:56:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -107,46 +84,21 @@
     "Alaaelden Mohamed Shehata"
    ],
    "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-15T13:54:00+03:00"
-  },
-  {
-   "uid": "WH-s0hd",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000105",
-   "code": "HSE-010",
-   "cat": "HE",
-   "text": "عدم تدعيم جوانب الحفرية أو تدريجها أو ميلها بزاوية مستقرة في الحفريات التي يتجاوز عمقها 1.2 م",
-   "status": "completed",
-   "sig": "High",
-   "created": "2026-12-13T13:03:00+03:00",
-   "creator": "Majed M. Alshahrani",
-   "assignees": [
-    "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Farrag M. Kamel",
-    "Mohamed S. Elzayed",
-    "Mohammed A. Aljohani",
-    "Alaaelden Mohamed Shehata",
-    "Muhammad A. Siddiq"
-   ],
-   "moreAssignees": false,
    "comments": 1,
-   "due": "2026-12-14T13:03:00+03:00",
+   "due": "2026-12-15T13:54:00+03:00",
    "commentsList": [
     {
-     "by": "Muhammad A. Siddiq",
-     "at": "2026-12-15T08:52:00+03:00",
-     "text": "تم كشط تربة الدفان",
-     "attachments": 1
+     "by": "Majed M. Alshahrani",
+     "at": "2026-12-15T10:25:00+03:00",
+     "text": "الشبك غير مطابق يلزم شد الشبك وتثبيته جديا في القواعد والدعامات الجانبية",
+     "attachments": 0
     }
    ],
    "lastComment": {
-    "by": "Muhammad A. Siddiq",
-    "at": "2026-12-15T08:52:00+03:00",
-    "text": "تم كشط تربة الدفان",
-    "attachments": 1
+    "by": "Majed M. Alshahrani",
+    "at": "2026-12-15T10:25:00+03:00",
+    "text": "الشبك غير مطابق يلزم شد الشبك وتثبيته جديا في القواعد والدعامات الجانبية",
+    "attachments": 0
    }
   },
   {
