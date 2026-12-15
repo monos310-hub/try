@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-15T09:05:00+03:00"
+  "syncedAt": "2026-12-15T09:20:00+03:00"
  },
  "projects": [
   {
@@ -70,7 +70,7 @@
    "code": "HSE-013",
    "cat": "HE",
    "text": "تجمع المياه الجوفية أو مياه الأمطار في الخندق مع وجود عمال داخله أو بما يهدد استقرار جوانبه",
-   "status": "in_progress",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-14T14:00:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -93,7 +93,7 @@
    "code": "HSE-034",
    "cat": "HE",
    "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-14T13:56:00+03:00",
    "creator": "Majed M. Alshahrani",
