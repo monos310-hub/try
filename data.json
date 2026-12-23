@@ -1,21 +1,21 @@
 {
  "meta": {
-  "syncedAt": "2026-12-21T15:05:00+03:00"
+  "syncedAt": "2026-12-23T11:25:00+03:00"
  },
  "projects": [
   {
    "code": "P1747",
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
-   "total": 94,
-   "closed": 94,
+   "total": 97,
+   "closed": 95,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
    "code": "P1652",
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
-   "total": 134,
+   "total": 135,
    "closed": 134,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
@@ -23,8 +23,8 @@
    "code": "P1791",
    "order": 3,
    "short": "استكمال مشاريع المياه بالحريق",
-   "total": 27,
-   "closed": 26,
+   "total": 28,
+   "closed": 27,
    "url": "https://home.whitehelmet.sa/project-d/5251fff5-19cb-4d11-bb57-ae4244c55724/observations?project_id=5251fff5-19cb-4d11-bb57-ae4244c55724&type%5B0%5D=issue"
   },
   {
@@ -38,26 +38,112 @@
  ],
  "notes": [
   {
-   "uid": "WH-q47j",
+   "uid": "WH-wr1v",
    "kind": "hq",
-   "project": "P1791",
-   "rec": "SOI-000027",
-   "code": "QUA-048",
+   "project": "P1652",
+   "rec": "SOI-000142",
+   "code": "QUA-042",
    "cat": "QU",
-   "text": "الحفر دون قص الأسفلت بالمنشار، أو قص غير مستقيم، أو وجود تكسير وتشققات في الأسفلت خارج خط القص",
+   "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
    "status": "pending",
-   "sig": "Medium",
-   "created": "2026-12-21T09:05:00+03:00",
-   "creator": "Sanad Alshammari",
+   "sig": "High",
+   "created": "2026-12-22T12:06:00+03:00",
+   "creator": "Fahad M. Alkahatani",
    "assignees": [
+    "Ahmed B. Amin",
     "Kareem mohamed elsayed",
-    "Farrag M. Kamel",
     "Shaker Al-Haqbani",
-    "Ahmed Mohamed Amin"
+    "Mohamed A. Haroun",
+    "Muhammad A. Siddiq"
+   ],
+   "moreAssignees": false,
+   "comments": 1,
+   "due": "2026-12-23T12:02:00+03:00",
+   "commentsList": [
+    {
+     "by": "Ahmed Mohamed Amin",
+     "at": "2026-12-23T11:08:00+03:00",
+     "text": "بيتم ازاله ناتج الحفر بنهاية كل يوم",
+     "attachments": 1
+    }
+   ],
+   "lastComment": {
+    "by": "Ahmed Mohamed Amin",
+    "at": "2026-12-23T11:08:00+03:00",
+    "text": "بيتم ازاله ناتج الحفر بنهاية كل يوم",
+    "attachments": 1
+   }
+  },
+  {
+   "uid": "WH-h2Rc",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000109",
+   "code": "CON-030",
+   "cat": "GE",
+   "text": "ألواح علوية عازلة (Hoarding) تالفة أو مائلة أو باهتة أو متسخة فوق الحواجز الخرسانية",
+   "status": "completed",
+   "sig": "Medium",
+   "created": "2026-12-22T15:27:00+03:00",
+   "creator": "Mohammed Ali Albuqayshi",
+   "assignees": [
+    "Muhammad A. Siddiq",
+    "Kareem mohamed elsayed",
+    "Shaker Al-Haqbani",
+    "Mohammed A. Aljohani",
+    "Ahmed Mohamed Amin",
+    "Alaaelden Mohamed Shehata"
    ],
    "moreAssignees": false,
    "comments": 0,
-   "due": "2026-12-23T09:00:00+03:00"
+   "due": "2026-12-24T15:27:00+03:00"
+  },
+  {
+   "uid": "WH-LlfL",
+   "kind": "hq",
+   "project": "P1747",
+   "rec": "SOI-000108",
+   "code": "CON-030",
+   "cat": "GE",
+   "text": "ألواح علوية عازلة (Hoarding) تالفة أو مائلة أو باهتة أو متسخة فوق الحواجز الخرسانية",
+   "status": "completed",
+   "sig": "Medium",
+   "created": "2026-12-22T15:24:00+03:00",
+   "creator": "Mohammed Ali Albuqayshi",
+   "assignees": [
+    "Alaaelden Mohamed Shehata",
+    "Muhammad A. Siddiq",
+    "Mohammed A. Aljohani",
+    "Kareem mohamed elsayed",
+    "Ahmed Mohamed Amin",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-24T15:23:00+03:00"
+  },
+  {
+   "uid": "WH-ar3H",
+   "kind": "hq",
+   "project": "P1791",
+   "rec": "SOI-000028",
+   "code": "QUA-005",
+   "cat": "QU",
+   "text": "عدم دهان أطراف الأسفلت القائم وأسطح الطبقات بالمادة اللاصقة (RC-70 / RC-2) قبل الفرد",
+   "status": "completed",
+   "sig": "High",
+   "created": "2026-12-22T11:51:00+03:00",
+   "creator": "Hassan O. Makki",
+   "assignees": [
+    "Alaaelden Mohamed Shehata",
+    "Mohammed A. Aljohani",
+    "Kareem mohamed elsayed",
+    "Ahmed Mohamed Amin",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-24T11:51:00+03:00"
   },
   {
    "uid": "WH-NEI2SZJF",
