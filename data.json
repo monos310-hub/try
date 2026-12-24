@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-24T09:05:00+03:00"
+  "syncedAt": "2026-12-24T09:20:00+03:00"
  },
  "projects": [
   {
@@ -45,7 +45,7 @@
    "code": "QUA-042",
    "cat": "QU",
    "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-22T12:06:00+03:00",
    "creator": "Fahad M. Alkahatani",
