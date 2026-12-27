@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-24T13:45:00+03:00"
+  "syncedAt": "2026-12-27T14:20:00+03:00"
  },
  "projects": [
   {
@@ -8,7 +8,7 @@
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
    "total": 100,
-   "closed": 97,
+   "closed": 99,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
@@ -38,50 +38,6 @@
  ],
  "notes": [
   {
-   "uid": "WH-5xQQ",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000112",
-   "code": "HSE-048",
-   "cat": "HE",
-   "text": "عدم ارتداء العاملين معدات الحماية الشخصية الأساسية (الخوذة، السترة العاكسة، حذاء السلامة، والنظارات والقفازات حسب النشاط)",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-24T13:30:00+03:00",
-   "creator": "Muath Alshehri",
-   "assignees": [
-    "Ahmed O. Hajelhassan",
-    "Mohammed A. Aljohani",
-    "Farrag M. Kamel",
-    "Muhammad A. Siddiq"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-26T13:30:00+03:00"
-  },
-  {
-   "uid": "WH-Idgh",
-   "kind": "hq",
-   "project": "P1747",
-   "rec": "SOI-000111",
-   "code": "QUA-042",
-   "cat": "QU",
-   "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
-   "status": "pending",
-   "sig": "High",
-   "created": "2026-12-24T11:44:00+03:00",
-   "creator": "Hassan O. Makki",
-   "assignees": [
-    "Kareem mohamed elsayed",
-    "Shaker Al-Haqbani",
-    "Alaaelden Mohamed Shehata",
-    "Ahmed Mohamed Amin"
-   ],
-   "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-25T11:44:00+03:00"
-  },
-  {
    "uid": "WH-Je4B",
    "kind": "hq",
    "project": "P1747",
@@ -89,7 +45,7 @@
    "code": "QUA-048",
    "cat": "QU",
    "text": "الحفر دون قص الأسفلت بالمنشار، أو قص غير مستقيم، أو وجود تكسير وتشققات في الأسفلت خارج خط القص",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-24T11:38:00+03:00",
    "creator": "Hassan O. Makki",
