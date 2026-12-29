@@ -1,21 +1,21 @@
 {
  "meta": {
-  "syncedAt": "2026-12-27T14:20:00+03:00"
+  "syncedAt": "2026-12-29T09:45:00+03:00"
  },
  "projects": [
   {
    "code": "P1747",
    "order": 1,
    "short": "صرف صحي حوطة بني تميم، المرحلة 3",
-   "total": 100,
-   "closed": 99,
+   "total": 103,
+   "closed": 102,
    "url": "https://home.whitehelmet.sa/project-d/0812321f-0005-496e-b94a-b2aca604e78e/observations?project_id=0812321f-0005-496e-b94a-b2aca604e78e&type%5B0%5D=issue"
   },
   {
    "code": "P1652",
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
-   "total": 135,
+   "total": 138,
    "closed": 135,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
@@ -38,27 +38,108 @@
  ],
  "notes": [
   {
-   "uid": "WH-Je4B",
+   "uid": "WH-Wkw0",
    "kind": "hq",
    "project": "P1747",
-   "rec": "SOI-000110",
-   "code": "QUA-048",
+   "rec": "SOI-000115",
+   "code": "HSE-012",
+   "cat": "HE",
+   "text": "وجود تكهفات أو انهيارات جزئية أو تشققات في جوانب الحفرية أو أسفل الأرصفة والخدمات المجاورة",
+   "status": "in_progress",
+   "sig": "High",
+   "created": "2026-12-28T11:04:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [
+    "Kareem mohamed elsayed",
+    "Mohammed A. Aljohani",
+    "Muhammad A. Siddiq",
+    "Shaker Al-Haqbani",
+    "Alaaelden Mohamed Shehata",
+    "Farrag M. Kamel"
+   ],
+   "moreAssignees": false,
+   "comments": 1,
+   "due": "2026-12-29T11:02:00+03:00",
+   "commentsList": [
+    {
+     "by": "Muhammad A. Siddiq",
+     "at": "2026-12-28T13:08:00+03:00",
+     "text": "تم الابلاغ بالمشكلة ولم يتم استلام قاع الحفر حتى الان لحين المعالجة وجاري العمل على ازالة جميع التكهفات في القطاع لاستلام قاع الحفر والسماح بالنزول للحفرية لاعمال التمديد",
+     "attachments": 0
+    }
+   ],
+   "lastComment": {
+    "by": "Muhammad A. Siddiq",
+    "at": "2026-12-28T13:08:00+03:00",
+    "text": "تم الابلاغ بالمشكلة ولم يتم استلام قاع الحفر حتى الان لحين المعالجة وجاري العمل على ازالة جميع التكهفات في القطاع لاستلام قاع الحفر والسماح بالنزول للحفرية لاعمال التمديد",
+    "attachments": 0
+   }
+  },
+  {
+   "uid": "WH-Tz2O",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000145",
+   "code": "QUA-049",
    "cat": "QU",
-   "text": "الحفر دون قص الأسفلت بالمنشار، أو قص غير مستقيم، أو وجود تكسير وتشققات في الأسفلت خارج خط القص",
+   "text": "تحريك المعدات ذات الجنازير على الأسفلت دون إطارات أو ألواح مطاطية، أو تثبيت أرجل المعدات على الأسفلت دون كتل خشبية",
    "status": "completed",
    "sig": "High",
-   "created": "2026-12-24T11:38:00+03:00",
+   "created": "2026-12-28T12:49:00+03:00",
    "creator": "Hassan O. Makki",
    "assignees": [
-    "Mohammed A. Aljohani",
+    "Ahmed Mohamed Amin",
     "Shaker Al-Haqbani",
-    "Kareem mohamed elsayed",
-    "Alaaelden Mohamed Shehata",
-    "Ahmed Mohamed Amin"
+    "Alaaelden Mohamed Shehata"
    ],
    "moreAssignees": false,
    "comments": 0,
-   "due": "2026-12-26T11:37:00+03:00"
+   "due": "2026-12-29T12:49:00+03:00"
+  },
+  {
+   "uid": "WH-9ZHH",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000144",
+   "code": "QUA-042",
+   "cat": "QU",
+   "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
+   "status": "completed",
+   "sig": "High",
+   "created": "2026-12-28T11:52:00+03:00",
+   "creator": "Fahad M. Alkahatani",
+   "assignees": [
+    "Mohamed A. Haroun",
+    "Kareem mohamed elsayed",
+    "Muhammad A. Siddiq",
+    "Ahmed B. Amin",
+    "Shaker Al-Haqbani"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-29T11:47:00+03:00"
+  },
+  {
+   "uid": "WH-ngN6",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000143",
+   "code": "HSE-024",
+   "cat": "HE",
+   "text": "تشوين المواد والأنابيب داخل موقع العمل بطريقة غير آمنة (رصّ غير مستقر، أو على حافة الحفرية، أو في ممرات العمال والمعدات)",
+   "status": "completed",
+   "sig": "High",
+   "created": "2026-12-28T08:12:00+03:00",
+   "creator": "Muath Alshehri",
+   "assignees": [
+    "Kareem mohamed elsayed",
+    "Mohammed A. Aljohani",
+    "Ahmed O. Hajelhassan",
+    "Muhammad A. Siddiq"
+   ],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-29T08:06:00+03:00"
   },
   {
    "uid": "WH-NEI2SZJF",
