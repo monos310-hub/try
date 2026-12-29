@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-29T09:45:00+03:00"
+  "syncedAt": "2026-12-29T12:40:00+03:00"
  },
  "projects": [
   {
@@ -15,7 +15,7 @@
    "code": "P1652",
    "order": 2,
    "short": "شبكات صرف حوطة بني تميم والخرج، المرحلة 2",
-   "total": 138,
+   "total": 144,
    "closed": 135,
    "url": "https://home.whitehelmet.sa/project-d/f4b16943-b04c-416d-844d-47536a7dc095/observations?project_id=f4b16943-b04c-416d-844d-47536a7dc095&type%5B0%5D=issue"
   },
@@ -37,6 +37,108 @@
   }
  ],
  "notes": [
+  {
+   "uid": "WH-M49H",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000151",
+   "code": "HSE-034",
+   "cat": "HE",
+   "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-29T11:15:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-31T11:14:00+03:00"
+  },
+  {
+   "uid": "WH-RVgY",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000150",
+   "code": "HSE-040",
+   "cat": "HE",
+   "text": "نقص أو تلف أو اتساخ اللوحات الإرشادية والتحذيرية العاكسة في منطقة العمل والمسارات البديلة",
+   "status": "pending",
+   "sig": "Medium",
+   "created": "2026-12-29T11:12:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-31T11:12:00+03:00"
+  },
+  {
+   "uid": "WH-x2uz",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000149",
+   "code": "HSE-035",
+   "cat": "HE",
+   "text": "وجود حواجز مكسورة أو مزاحة أو ساقطة أو غير متلاصقة تُحدث فجوات في حدود الموقع",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-29T11:00:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-30T10:59:00+03:00"
+  },
+  {
+   "uid": "WH-lqZQ",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000148",
+   "code": "HSE-040",
+   "cat": "HE",
+   "text": "نقص أو تلف أو اتساخ اللوحات الإرشادية والتحذيرية العاكسة في منطقة العمل والمسارات البديلة",
+   "status": "pending",
+   "sig": "Medium",
+   "created": "2026-12-29T10:54:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-31T10:54:00+03:00"
+  },
+  {
+   "uid": "WH-rnx4",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000147",
+   "code": "HSE-017",
+   "cat": "HE",
+   "text": "عدم ترك مسافة آمنة بين الحاجز الخرساني وحافة الحفر بمسافة لا تقل عن نصف ارتفاع الحاجز الخرساني",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-29T10:48:00+03:00",
+   "creator": "Majed M. Alshahrani",
+   "assignees": [],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-30T10:46:00+03:00"
+  },
+  {
+   "uid": "WH-ZDcT",
+   "kind": "hq",
+   "project": "P1652",
+   "rec": "SOI-000146",
+   "code": "QUA-001",
+   "cat": "QU",
+   "text": "فرد طبقات الأسفلت أو الرش على سطح غير مجهز (أتربة، مواد مفككة، رطوبة)",
+   "status": "pending",
+   "sig": "High",
+   "created": "2026-12-29T10:39:00+03:00",
+   "creator": "Sanad Alshammari",
+   "assignees": [],
+   "moreAssignees": false,
+   "comments": 0,
+   "due": "2026-12-30T10:21:00+03:00"
+  },
   {
    "uid": "WH-Wkw0",
    "kind": "hq",
