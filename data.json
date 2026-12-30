@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-30T09:00:00+03:00"
+  "syncedAt": "2026-12-30T09:35:00+03:00"
  },
  "projects": [
   {
@@ -252,7 +252,7 @@
    "code": "QUA-042",
    "cat": "QU",
    "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-28T11:52:00+03:00",
    "creator": "Fahad M. Alkahatani",
@@ -264,7 +264,7 @@
     "Shaker Al-Haqbani"
    ],
    "moreAssignees": false,
-   "comments": 1,
+   "comments": 2,
    "due": "2026-12-29T11:47:00+03:00",
    "commentsList": [
     {
@@ -272,13 +272,19 @@
      "at": "2026-12-30T08:29:00+03:00",
      "text": "يلزم ارفاق صور توضح ازالة المخلفات",
      "attachments": 0
+    },
+    {
+     "by": "Muhammad A. Siddiq",
+     "at": "2026-12-30T09:02:00+03:00",
+     "text": "تم",
+     "attachments": 1
     }
    ],
    "lastComment": {
-    "by": "Fahad M. Alkahatani",
-    "at": "2026-12-30T08:29:00+03:00",
-    "text": "يلزم ارفاق صور توضح ازالة المخلفات",
-    "attachments": 0
+    "by": "Muhammad A. Siddiq",
+    "at": "2026-12-30T09:02:00+03:00",
+    "text": "تم",
+    "attachments": 1
    }
   },
   {
