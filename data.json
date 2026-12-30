@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-29T22:55:00+03:00"
+  "syncedAt": "2026-12-30T09:00:00+03:00"
  },
  "projects": [
   {
@@ -45,7 +45,7 @@
    "code": "HSE-034",
    "cat": "HE",
    "text": "عدم تركيب الشبك أو الألواح العلوية العازلة فوق الحواجز الخرسانية (البنرات) أو عدم اكتمالها على كامل حدود الموقع",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-29T11:15:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -69,7 +69,7 @@
    "code": "HSE-040",
    "cat": "HE",
    "text": "نقص أو تلف أو اتساخ اللوحات الإرشادية والتحذيرية العاكسة في منطقة العمل والمسارات البديلة",
-   "status": "pending",
+   "status": "completed",
    "sig": "Medium",
    "created": "2026-12-29T11:12:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -92,7 +92,7 @@
    "code": "HSE-035",
    "cat": "HE",
    "text": "وجود حواجز مكسورة أو مزاحة أو ساقطة أو غير متلاصقة تُحدث فجوات في حدود الموقع",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-29T11:00:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -117,7 +117,7 @@
    "code": "HSE-040",
    "cat": "HE",
    "text": "نقص أو تلف أو اتساخ اللوحات الإرشادية والتحذيرية العاكسة في منطقة العمل والمسارات البديلة",
-   "status": "pending",
+   "status": "completed",
    "sig": "Medium",
    "created": "2026-12-29T10:54:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -141,7 +141,7 @@
    "code": "HSE-017",
    "cat": "HE",
    "text": "عدم ترك مسافة آمنة بين الحاجز الخرساني وحافة الحفر بمسافة لا تقل عن نصف ارتفاع الحاجز الخرساني",
-   "status": "pending",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-29T10:48:00+03:00",
    "creator": "Majed M. Alshahrani",
@@ -252,7 +252,7 @@
    "code": "QUA-042",
    "cat": "QU",
    "text": "تراكم مخلفات الحفر والتنفيذ في الموقع وعدم ترحيلها يومياً",
-   "status": "completed",
+   "status": "pending",
    "sig": "High",
    "created": "2026-12-28T11:52:00+03:00",
    "creator": "Fahad M. Alkahatani",
@@ -264,8 +264,22 @@
     "Shaker Al-Haqbani"
    ],
    "moreAssignees": false,
-   "comments": 0,
-   "due": "2026-12-29T11:47:00+03:00"
+   "comments": 1,
+   "due": "2026-12-29T11:47:00+03:00",
+   "commentsList": [
+    {
+     "by": "Fahad M. Alkahatani",
+     "at": "2026-12-30T08:29:00+03:00",
+     "text": "يلزم ارفاق صور توضح ازالة المخلفات",
+     "attachments": 0
+    }
+   ],
+   "lastComment": {
+    "by": "Fahad M. Alkahatani",
+    "at": "2026-12-30T08:29:00+03:00",
+    "text": "يلزم ارفاق صور توضح ازالة المخلفات",
+    "attachments": 0
+   }
   },
   {
    "uid": "WH-NEI2SZJF",
