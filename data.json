@@ -1,6 +1,6 @@
 {
  "meta": {
-  "syncedAt": "2026-12-30T09:35:00+03:00"
+  "syncedAt": "2026-12-30T10:45:00+03:00"
  },
  "projects": [
   {
@@ -187,7 +187,7 @@
    "code": "HSE-012",
    "cat": "HE",
    "text": "وجود تكهفات أو انهيارات جزئية أو تشققات في جوانب الحفرية أو أسفل الأرصفة والخدمات المجاورة",
-   "status": "in_progress",
+   "status": "completed",
    "sig": "High",
    "created": "2026-12-28T11:04:00+03:00",
    "creator": "Majed M. Alshahrani",
